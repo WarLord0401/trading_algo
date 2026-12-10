@@ -1,0 +1,907 @@
+{
+  "resource_usage": {
+    "ablation_runtime_sec": 919.79,
+    "peak_rss_mb": 1700.8,
+    "sqlite_db_mb": 686.11
+  },
+  "full_audited_long_p55": {
+    "portfolio": {
+      "initial_capital": 1000000.0,
+      "final_equity": 1090983.97,
+      "net_return_pct": 9.1,
+      "benchmark_return_pct": 19.2,
+      "excess_return_pct": -10.1,
+      "max_drawdown_pct": -5.71,
+      "sharpe_ratio": 0.392,
+      "sortino_ratio": 0.423,
+      "positive_months": "18/36",
+      "bootstrap_95ci_return_pct": [
+        -13.36,
+        42.05
+      ],
+      "avg_utilization_pct": 4.42,
+      "max_utilization_pct": 78.49,
+      "turnover_multiple": 122.17
+    },
+    "trades": {
+      "n_trades": 1142,
+      "win_rate_pct": 35.73,
+      "profit_factor": 1.096,
+      "trade_expectancy_pct": 0.17,
+      "avg_win_pct": 4.768,
+      "avg_loss_pct": -2.385,
+      "date_clustered_expectancy_pct": -0.076,
+      "date_clustered_median_pct": -1.175,
+      "unique_entry_dates": 292,
+      "max_consecutive_losses": 30
+    },
+    "by_year": {
+      "2024": {
+        "n": 534,
+        "win_pct": 38.6,
+        "mean_net_pct": 0.304,
+        "net_pnl_inr": 77134.94
+      },
+      "2025": {
+        "n": 317,
+        "win_pct": 36.9,
+        "mean_net_pct": 0.303,
+        "net_pnl_inr": 49663.09
+      },
+      "2026": {
+        "n": 291,
+        "win_pct": 29.2,
+        "mean_net_pct": -0.221,
+        "net_pnl_inr": -36784.46
+      }
+    },
+    "top_sectors": {
+      "Capital Goods": {
+        "n": 262,
+        "win_pct": 36.3,
+        "net_pnl_inr": 48485.31
+      },
+      "Financial Services": {
+        "n": 176,
+        "win_pct": 34.1,
+        "net_pnl_inr": -10849.33
+      },
+      "Power": {
+        "n": 77,
+        "win_pct": 32.5,
+        "net_pnl_inr": -2030.07
+      },
+      "Automobile and Auto Components": {
+        "n": 70,
+        "win_pct": 40.0,
+        "net_pnl_inr": 20512.43
+      },
+      "Chemicals": {
+        "n": 67,
+        "win_pct": 37.3,
+        "net_pnl_inr": 8440.98
+      },
+      "Telecommunication": {
+        "n": 61,
+        "win_pct": 37.7,
+        "net_pnl_inr": 5878.55
+      },
+      "Construction": {
+        "n": 49,
+        "win_pct": 32.7,
+        "net_pnl_inr": 657.9
+      },
+      "Realty": {
+        "n": 49,
+        "win_pct": 30.6,
+        "net_pnl_inr": -4429.98
+      }
+    },
+    "exit_reasons": {
+      "DAY1_SL": 562,
+      "DAY1_TP": 228,
+      "SL": 131,
+      "TP": 128,
+      "GAP_TP": 37,
+      "GAP_SL": 33,
+      "TIME_5D": 23
+    },
+    "rejected_signals": {
+      "GAP_FILTER": 120,
+      "DUPLICATE_TICKER": 28,
+      "SECTOR_CAP": 7,
+      "ILLIQUID": 2
+    },
+    "calibration": {
+      "brier_score": 0.22283,
+      "precision_by_threshold": {
+        "0.4": {
+          "n": 40653,
+          "precision_pct": 39.74
+        },
+        "0.45": {
+          "n": 11413,
+          "precision_pct": 42.85
+        },
+        "0.5": {
+          "n": 3731,
+          "precision_pct": 46.21
+        },
+        "0.55": {
+          "n": 1300,
+          "precision_pct": 50.77
+        },
+        "0.6": {
+          "n": 418,
+          "precision_pct": 55.26
+        }
+      }
+    },
+    "abs_return_calibration": {
+      "brier_score": 0.22313,
+      "precision_by_threshold": {
+        "0.4": {
+          "n": 40653,
+          "precision_pct": 43.03
+        },
+        "0.45": {
+          "n": 11413,
+          "precision_pct": 48.24
+        },
+        "0.5": {
+          "n": 3731,
+          "precision_pct": 53.55
+        },
+        "0.55": {
+          "n": 1300,
+          "precision_pct": 56.77
+        },
+        "0.6": {
+          "n": 418,
+          "precision_pct": 59.33
+        }
+      }
+    },
+    "regime_breakdown": {
+      "by_vix": {
+        "VIX_15_20_Normal": {
+          "n": 489,
+          "win_pct": 35.2,
+          "mean_net_pct": 0.104,
+          "net_pnl_inr": 22570.27
+        },
+        "VIX_<15_Low": {
+          "n": 570,
+          "win_pct": 38.1,
+          "mean_net_pct": 0.341,
+          "net_pnl_inr": 95742.95
+        },
+        "VIX_>20_High": {
+          "n": 83,
+          "win_pct": 22.9,
+          "mean_net_pct": -0.607,
+          "net_pnl_inr": -28299.65
+        }
+      },
+      "by_trend": {
+        "Above_SMA50": {
+          "n": 231,
+          "win_pct": 28.6,
+          "mean_net_pct": -0.419,
+          "net_pnl_inr": -51987.94
+        },
+        "Below_SMA50": {
+          "n": 911,
+          "win_pct": 37.5,
+          "mean_net_pct": 0.32,
+          "net_pnl_inr": 142001.51
+        }
+      }
+    },
+    "excursion_summary": {
+      "all_oos_mean_abs_ret_5d": 0.131,
+      "p55_long_mean_abs_ret_5d": 3.134,
+      "p55_long_mean_ar_5d": 2.183,
+      "p55_long_mean_mae_5d": -4.624,
+      "p55_long_mean_mfe_5d": 8.554,
+      "p55_long_tp_before_sl_pct": 35.4,
+      "purged_rows_dropped_per_fold": {
+        "2024": 2180,
+        "2025": 2280,
+        "2026": 2420
+      }
+    }
+  },
+  "tech_only_long_p55": {
+    "portfolio": {
+      "initial_capital": 1000000.0,
+      "final_equity": 1152691.35,
+      "net_return_pct": 15.27,
+      "benchmark_return_pct": 19.26,
+      "excess_return_pct": -4.0,
+      "max_drawdown_pct": -5.44,
+      "sharpe_ratio": 0.611,
+      "sortino_ratio": 0.807,
+      "positive_months": "19/36",
+      "bootstrap_95ci_return_pct": [
+        -6.8,
+        46.82
+      ],
+      "avg_utilization_pct": 2.88,
+      "max_utilization_pct": 73.43,
+      "turnover_multiple": 99.06
+    },
+    "trades": {
+      "n_trades": 922,
+      "win_rate_pct": 38.07,
+      "profit_factor": 1.203,
+      "trade_expectancy_pct": 0.33,
+      "avg_win_pct": 4.8,
+      "avg_loss_pct": -2.417,
+      "date_clustered_expectancy_pct": -0.14,
+      "date_clustered_median_pct": -2.3,
+      "unique_entry_dates": 280,
+      "max_consecutive_losses": 40
+    },
+    "by_year": {
+      "2024": {
+        "n": 341,
+        "win_pct": 39.9,
+        "mean_net_pct": 0.388,
+        "net_pnl_inr": 63549.56
+      },
+      "2025": {
+        "n": 430,
+        "win_pct": 39.3,
+        "mean_net_pct": 0.431,
+        "net_pnl_inr": 95329.54
+      },
+      "2026": {
+        "n": 151,
+        "win_pct": 30.5,
+        "mean_net_pct": -0.086,
+        "net_pnl_inr": -7950.48
+      }
+    },
+    "top_sectors": {
+      "Capital Goods": {
+        "n": 230,
+        "win_pct": 37.4,
+        "net_pnl_inr": 53324.12
+      },
+      "Financial Services": {
+        "n": 143,
+        "win_pct": 37.8,
+        "net_pnl_inr": 19625.82
+      },
+      "Automobile and Auto Components": {
+        "n": 53,
+        "win_pct": 49.1,
+        "net_pnl_inr": 36475.74
+      },
+      "Telecommunication": {
+        "n": 53,
+        "win_pct": 37.7,
+        "net_pnl_inr": 6954.87
+      },
+      "Construction": {
+        "n": 51,
+        "win_pct": 29.4,
+        "net_pnl_inr": -6997.67
+      },
+      "Power": {
+        "n": 44,
+        "win_pct": 50.0,
+        "net_pnl_inr": 23487.49
+      },
+      "Chemicals": {
+        "n": 40,
+        "win_pct": 35.0,
+        "net_pnl_inr": -541.29
+      },
+      "Information Technology": {
+        "n": 40,
+        "win_pct": 27.5,
+        "net_pnl_inr": -12019.54
+      }
+    },
+    "exit_reasons": {
+      "DAY1_SL": 440,
+      "DAY1_TP": 233,
+      "SL": 99,
+      "TP": 95,
+      "GAP_SL": 28,
+      "GAP_TP": 16,
+      "TIME_5D": 11
+    },
+    "rejected_signals": {
+      "GAP_FILTER": 78,
+      "DUPLICATE_TICKER": 17
+    }
+  },
+  "news_only_long": {
+    "thresh_0.55": {
+      "portfolio": {
+        "initial_capital": 1000000.0,
+        "final_equity": 923022.85,
+        "net_return_pct": -7.7,
+        "benchmark_return_pct": 19.43,
+        "excess_return_pct": -27.13,
+        "max_drawdown_pct": -8.52,
+        "sharpe_ratio": -1.123,
+        "sortino_ratio": -0.402,
+        "positive_months": "9/36",
+        "bootstrap_95ci_return_pct": [
+          -15.42,
+          -1.51
+        ],
+        "avg_utilization_pct": 1.64,
+        "max_utilization_pct": 75.73,
+        "turnover_multiple": 22.05
+      },
+      "trades": {
+        "n_trades": 223,
+        "win_rate_pct": 24.22,
+        "profit_factor": 0.573,
+        "trade_expectancy_pct": -0.741,
+        "avg_win_pct": 4.035,
+        "avg_loss_pct": -2.267,
+        "date_clustered_expectancy_pct": -0.47,
+        "date_clustered_median_pct": -2.3,
+        "unique_entry_dates": 67,
+        "max_consecutive_losses": 23
+      },
+      "by_year": {
+        "2024": {
+          "n": 80,
+          "win_pct": 33.8,
+          "mean_net_pct": 0.043,
+          "net_pnl_inr": 1638.31
+        },
+        "2025": {
+          "n": 17,
+          "win_pct": 41.2,
+          "mean_net_pct": -0.436,
+          "net_pnl_inr": -3721.58
+        },
+        "2026": {
+          "n": 126,
+          "win_pct": 15.9,
+          "mean_net_pct": -1.28,
+          "net_pnl_inr": -78070.79
+        }
+      },
+      "top_sectors": {
+        "Financial Services": {
+          "n": 101,
+          "win_pct": 23.8,
+          "net_pnl_inr": -40356.56
+        },
+        "Automobile and Auto Components": {
+          "n": 35,
+          "win_pct": 28.6,
+          "net_pnl_inr": -11829.86
+        },
+        "Power": {
+          "n": 21,
+          "win_pct": 9.5,
+          "net_pnl_inr": -15962.92
+        },
+        "Realty": {
+          "n": 21,
+          "win_pct": 23.8,
+          "net_pnl_inr": -6278.95
+        },
+        "Telecommunication": {
+          "n": 14,
+          "win_pct": 21.4,
+          "net_pnl_inr": -5581.4
+        },
+        "Construction": {
+          "n": 12,
+          "win_pct": 33.3,
+          "net_pnl_inr": 741.78
+        },
+        "Information Technology": {
+          "n": 5,
+          "win_pct": 40.0,
+          "net_pnl_inr": 1253.82
+        },
+        "Capital Goods": {
+          "n": 4,
+          "win_pct": 75.0,
+          "net_pnl_inr": 5902.72
+        }
+      },
+      "exit_reasons": {
+        "DAY1_SL": 105,
+        "SL": 49,
+        "TIME_5D": 22,
+        "TP": 21,
+        "DAY1_TP": 18,
+        "GAP_SL": 6,
+        "GAP_TP": 2
+      },
+      "rejected_signals": {
+        "SECTOR_CAP": 104,
+        "GAP_FILTER": 12,
+        "DUPLICATE_TICKER": 12,
+        "ILLIQUID": 1
+      }
+    },
+    "thresh_0.45": {
+      "portfolio": {
+        "initial_capital": 1000000.0,
+        "final_equity": 588497.25,
+        "net_return_pct": -41.15,
+        "benchmark_return_pct": 18.62,
+        "excess_return_pct": -59.77,
+        "max_drawdown_pct": -41.78,
+        "sharpe_ratio": -1.526,
+        "sortino_ratio": -1.345,
+        "positive_months": "9/36",
+        "bootstrap_95ci_return_pct": [
+          -60.92,
+          -9.55
+        ],
+        "avg_utilization_pct": 21.76,
+        "max_utilization_pct": 100.23,
+        "turnover_multiple": 244.95
+      },
+      "trades": {
+        "n_trades": 3053,
+        "win_rate_pct": 29.97,
+        "profit_factor": 0.791,
+        "trade_expectancy_pct": -0.337,
+        "avg_win_pct": 4.24,
+        "avg_loss_pct": -2.296,
+        "date_clustered_expectancy_pct": -0.418,
+        "date_clustered_median_pct": -1.133,
+        "unique_entry_dates": 515,
+        "max_consecutive_losses": 36
+      },
+      "by_year": {
+        "2024": {
+          "n": 1459,
+          "win_pct": 30.2,
+          "mean_net_pct": -0.307,
+          "net_pnl_inr": -206139.13
+        },
+        "2025": {
+          "n": 691,
+          "win_pct": 33.7,
+          "mean_net_pct": -0.167,
+          "net_pnl_inr": -50324.04
+        },
+        "2026": {
+          "n": 903,
+          "win_pct": 26.8,
+          "mean_net_pct": -0.515,
+          "net_pnl_inr": -155803.15
+        }
+      },
+      "top_sectors": {
+        "Financial Services": {
+          "n": 772,
+          "win_pct": 32.4,
+          "net_pnl_inr": -52663.65
+        },
+        "Automobile and Auto Components": {
+          "n": 419,
+          "win_pct": 27.7,
+          "net_pnl_inr": -72536.51
+        },
+        "Realty": {
+          "n": 262,
+          "win_pct": 29.8,
+          "net_pnl_inr": -32990.94
+        },
+        "Power": {
+          "n": 251,
+          "win_pct": 30.7,
+          "net_pnl_inr": -15685.7
+        },
+        "Metals & Mining": {
+          "n": 246,
+          "win_pct": 29.3,
+          "net_pnl_inr": -50792.98
+        },
+        "Telecommunication": {
+          "n": 231,
+          "win_pct": 30.7,
+          "net_pnl_inr": -23579.16
+        },
+        "Construction": {
+          "n": 208,
+          "win_pct": 31.7,
+          "net_pnl_inr": -4954.47
+        },
+        "Capital Goods": {
+          "n": 186,
+          "win_pct": 26.3,
+          "net_pnl_inr": -47553.66
+        }
+      },
+      "exit_reasons": {
+        "DAY1_SL": 1352,
+        "SL": 623,
+        "TP": 436,
+        "DAY1_TP": 253,
+        "TIME_5D": 245,
+        "GAP_SL": 89,
+        "GAP_TP": 55
+      },
+      "rejected_signals": {
+        "SECTOR_CAP": 1179,
+        "MAX_POSITIONS": 678,
+        "DUPLICATE_TICKER": 497,
+        "GAP_FILTER": 128,
+        "INSUFFICIENT_CASH_OR_LIQUIDITY": 15,
+        "ILLIQUID": 10
+      }
+    }
+  },
+  "short_only_fno_p55": {
+    "portfolio": {
+      "initial_capital": 1000000.0,
+      "final_equity": 1010169.39,
+      "net_return_pct": 1.02,
+      "benchmark_return_pct": 9.34,
+      "excess_return_pct": -8.32,
+      "max_drawdown_pct": -2.6,
+      "sharpe_ratio": 0.184,
+      "sortino_ratio": 0.129,
+      "positive_months": "14/29",
+      "bootstrap_95ci_return_pct": [
+        -4.84,
+        9.48
+      ],
+      "avg_utilization_pct": 1.92,
+      "max_utilization_pct": 29.82,
+      "turnover_multiple": 29.01
+    },
+    "trades": {
+      "n_trades": 291,
+      "win_rate_pct": 35.74,
+      "profit_factor": 1.046,
+      "trade_expectancy_pct": 0.074,
+      "avg_win_pct": 4.507,
+      "avg_loss_pct": -2.392,
+      "date_clustered_expectancy_pct": 0.026,
+      "date_clustered_median_pct": -2.3,
+      "unique_entry_dates": 178,
+      "max_consecutive_losses": 14
+    },
+    "by_year": {
+      "2024": {
+        "n": 207,
+        "win_pct": 36.2,
+        "mean_net_pct": 0.067,
+        "net_pnl_inr": 6475.15
+      },
+      "2025": {
+        "n": 55,
+        "win_pct": 34.5,
+        "mean_net_pct": 0.182,
+        "net_pnl_inr": 4931.43
+      },
+      "2026": {
+        "n": 29,
+        "win_pct": 34.5,
+        "mean_net_pct": -0.082,
+        "net_pnl_inr": -1237.17
+      }
+    },
+    "top_sectors": {
+      "Financial Services": {
+        "n": 88,
+        "win_pct": 34.1,
+        "net_pnl_inr": -5264.11
+      },
+      "Capital Goods": {
+        "n": 59,
+        "win_pct": 33.9,
+        "net_pnl_inr": -2046.52
+      },
+      "Construction": {
+        "n": 27,
+        "win_pct": 44.4,
+        "net_pnl_inr": 9818.86
+      },
+      "Power": {
+        "n": 27,
+        "win_pct": 40.7,
+        "net_pnl_inr": 2843.95
+      },
+      "Consumer Durables": {
+        "n": 20,
+        "win_pct": 30.0,
+        "net_pnl_inr": 1710.15
+      },
+      "Healthcare": {
+        "n": 12,
+        "win_pct": 50.0,
+        "net_pnl_inr": 4898.01
+      },
+      "Metals & Mining": {
+        "n": 12,
+        "win_pct": 25.0,
+        "net_pnl_inr": -4755.53
+      },
+      "Information Technology": {
+        "n": 10,
+        "win_pct": 10.0,
+        "net_pnl_inr": -7990.24
+      }
+    },
+    "exit_reasons": {
+      "DAY1_SL": 136,
+      "TP": 44,
+      "SL": 42,
+      "DAY1_TP": 39,
+      "TIME_5D": 15,
+      "GAP_SL": 8,
+      "GAP_TP": 7
+    },
+    "rejected_signals": {
+      "DUPLICATE_TICKER": 23,
+      "GAP_FILTER": 15
+    }
+  },
+  "baseline_momentum_top5": {
+    "portfolio": {
+      "initial_capital": 1000000.0,
+      "final_equity": 443527.94,
+      "net_return_pct": -55.65,
+      "benchmark_return_pct": 18.62,
+      "excess_return_pct": -74.26,
+      "max_drawdown_pct": -55.52,
+      "sharpe_ratio": -4.584,
+      "sortino_ratio": -4.212,
+      "positive_months": "0/36",
+      "bootstrap_95ci_return_pct": [
+        -63.16,
+        -45.64
+      ],
+      "avg_utilization_pct": 12.33,
+      "max_utilization_pct": 40.09,
+      "turnover_multiple": 206.4
+    },
+    "trades": {
+      "n_trades": 3048,
+      "win_rate_pct": 26.31,
+      "profit_factor": 0.685,
+      "trade_expectancy_pct": -0.531,
+      "avg_win_pct": 4.447,
+      "avg_loss_pct": -2.309,
+      "date_clustered_expectancy_pct": -0.551,
+      "date_clustered_median_pct": -0.835,
+      "unique_entry_dates": 721,
+      "max_consecutive_losses": 33
+    },
+    "by_year": {
+      "2024": {
+        "n": 1035,
+        "win_pct": 25.5,
+        "mean_net_pct": -0.564,
+        "net_pnl_inr": -254350.93
+      },
+      "2025": {
+        "n": 1055,
+        "win_pct": 27.2,
+        "mean_net_pct": -0.483,
+        "net_pnl_inr": -168534.64
+      },
+      "2026": {
+        "n": 958,
+        "win_pct": 26.2,
+        "mean_net_pct": -0.55,
+        "net_pnl_inr": -134313.37
+      }
+    },
+    "top_sectors": {
+      "Capital Goods": {
+        "n": 644,
+        "win_pct": 25.0,
+        "net_pnl_inr": -133300.18
+      },
+      "Financial Services": {
+        "n": 444,
+        "win_pct": 25.0,
+        "net_pnl_inr": -102837.64
+      },
+      "Automobile and Auto Components": {
+        "n": 230,
+        "win_pct": 28.7,
+        "net_pnl_inr": -19313.2
+      },
+      "Healthcare": {
+        "n": 212,
+        "win_pct": 29.2,
+        "net_pnl_inr": -31390.62
+      },
+      "Fast Moving Consumer Goods": {
+        "n": 181,
+        "win_pct": 26.0,
+        "net_pnl_inr": -27896.64
+      },
+      "Chemicals": {
+        "n": 169,
+        "win_pct": 32.5,
+        "net_pnl_inr": -3681.73
+      },
+      "Information Technology": {
+        "n": 148,
+        "win_pct": 32.4,
+        "net_pnl_inr": -9862.47
+      },
+      "Telecommunication": {
+        "n": 139,
+        "win_pct": 23.0,
+        "net_pnl_inr": -30150.25
+      }
+    },
+    "exit_reasons": {
+      "DAY1_SL": 1712,
+      "SL": 479,
+      "DAY1_TP": 385,
+      "TP": 307,
+      "TIME_5D": 103,
+      "GAP_SL": 32,
+      "GAP_TP": 30
+    },
+    "rejected_signals": {
+      "DUPLICATE_TICKER": 302,
+      "GAP_FILTER": 244,
+      "ILLIQUID": 10,
+      "SECTOR_CAP": 2
+    }
+  },
+  "baseline_random": {
+    "portfolio": {
+      "initial_capital": 1000000.0,
+      "final_equity": 581898.82,
+      "net_return_pct": -41.81,
+      "benchmark_return_pct": 18.62,
+      "excess_return_pct": -60.43,
+      "max_drawdown_pct": -42.25,
+      "sharpe_ratio": -2.323,
+      "sortino_ratio": -2.146,
+      "positive_months": "10/36",
+      "bootstrap_95ci_return_pct": [
+        -55.76,
+        -21.0
+      ],
+      "avg_utilization_pct": 32.5,
+      "max_utilization_pct": 80.2,
+      "turnover_multiple": 228.74
+    },
+    "trades": {
+      "n_trades": 2893,
+      "win_rate_pct": 31.35,
+      "profit_factor": 0.759,
+      "trade_expectancy_pct": -0.372,
+      "avg_win_pct": 3.681,
+      "avg_loss_pct": -2.223,
+      "date_clustered_expectancy_pct": -0.372,
+      "date_clustered_median_pct": -0.7,
+      "unique_entry_dates": 709,
+      "max_consecutive_losses": 30
+    },
+    "by_year": {
+      "2024": {
+        "n": 949,
+        "win_pct": 33.0,
+        "mean_net_pct": -0.259,
+        "net_pnl_inr": -118145.66
+      },
+      "2025": {
+        "n": 1015,
+        "win_pct": 30.5,
+        "mean_net_pct": -0.449,
+        "net_pnl_inr": -181987.28
+      },
+      "2026": {
+        "n": 929,
+        "win_pct": 30.6,
+        "mean_net_pct": -0.403,
+        "net_pnl_inr": -120734.31
+      }
+    },
+    "top_sectors": {
+      "Financial Services": {
+        "n": 545,
+        "win_pct": 32.5,
+        "net_pnl_inr": -62213.82
+      },
+      "Capital Goods": {
+        "n": 390,
+        "win_pct": 29.5,
+        "net_pnl_inr": -65023.83
+      },
+      "Healthcare": {
+        "n": 265,
+        "win_pct": 33.6,
+        "net_pnl_inr": -29219.13
+      },
+      "Automobile and Auto Components": {
+        "n": 250,
+        "win_pct": 32.4,
+        "net_pnl_inr": -27962.11
+      },
+      "Fast Moving Consumer Goods": {
+        "n": 179,
+        "win_pct": 27.4,
+        "net_pnl_inr": -44547.59
+      },
+      "Chemicals": {
+        "n": 147,
+        "win_pct": 35.4,
+        "net_pnl_inr": -11568.31
+      },
+      "Information Technology": {
+        "n": 125,
+        "win_pct": 28.8,
+        "net_pnl_inr": -33581.46
+      },
+      "Metals & Mining": {
+        "n": 107,
+        "win_pct": 31.8,
+        "net_pnl_inr": -11884.99
+      }
+    },
+    "exit_reasons": {
+      "DAY1_SL": 888,
+      "SL": 852,
+      "TIME_5D": 476,
+      "TP": 422,
+      "DAY1_TP": 130,
+      "GAP_SL": 80,
+      "GAP_TP": 45
+    },
+    "rejected_signals": {
+      "GAP_FILTER": 53,
+      "DUPLICATE_TICKER": 21,
+      "SECTOR_CAP": 21,
+      "ILLIQUID": 5
+    }
+  },
+  "portfolio_exit_eval": {
+    "exit_flagged_n": 705,
+    "exit_flagged_mean_abs_ret_5d": 0.004,
+    "exit_flagged_mean_ar_5d": -0.172,
+    "exit_flagged_mean_mae_5d": -5.71,
+    "hold_n": 6792,
+    "hold_mean_abs_ret_5d": -0.475
+  },
+  "cost_sensitivity": {
+    "0.15%": {
+      "net_return_pct": 18.77,
+      "sharpe": 0.713,
+      "max_dd_pct": -4.65,
+      "profit_factor": 1.203,
+      "expectancy_pct": 0.32
+    },
+    "0.30%": {
+      "net_return_pct": 9.1,
+      "sharpe": 0.392,
+      "max_dd_pct": -5.71,
+      "profit_factor": 1.096,
+      "expectancy_pct": 0.17
+    },
+    "0.45%": {
+      "net_return_pct": -0.02,
+      "sharpe": 0.046,
+      "max_dd_pct": -6.96,
+      "profit_factor": 0.999,
+      "expectancy_pct": 0.016
+    },
+    "0.60%": {
+      "net_return_pct": -8.44,
+      "sharpe": -0.318,
+      "max_dd_pct": -12.5,
+      "profit_factor": 0.912,
+      "expectancy_pct": -0.139
+    }
+  }
+}

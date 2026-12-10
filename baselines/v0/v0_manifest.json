@@ -1,0 +1,152 @@
+{
+  "designation": "V0 - Unaudited Research Baseline",
+  "recorded_at_utc": "2026-12-10T05:17:16Z",
+  "git_commit": "9eb04bfe3cab180440acd7c8a4414881a7a6200d",
+  "hashes_sha256": {
+    "live_db": "88A637F07FCF1FAE7D79330E175FB7029A3F9F262503F55A00A01B00EA553077",
+    "v0_db_backup": "246DAC3E68198EED390F332130F5D2E8F2F6C74E20BF326B1CF7760225D2EA58",
+    "daily_model": "3AAC57DF9E8088AD5D5273DF37C5BC1E0E46F3C867D9D569E680AE11C4337310",
+    "intraday_model": "22C6F547EBAED93213D98157B482F859CB097A71E304ED0B9FD0089F5347BEDA"
+  },
+  "dataset_cutoffs": {
+    "market_daily": {
+      "min": "2021-12-09",
+      "max": "2026-12-10",
+      "rows": 562798
+    },
+    "macro_daily": {
+      "min": "2021-12-08",
+      "max": "2026-12-10",
+      "rows": 8794
+    },
+    "intraday_15m": {
+      "min": "2026-09-10T03:45:00Z",
+      "max": "2026-12-10T04:45:00Z",
+      "rows": 746127
+    },
+    "events_log": {
+      "min": "2022-01-02T08:00:00Z",
+      "max": "2026-12-10T09:00:00Z",
+      "rows": 8454
+    },
+    "daily_features": {
+      "min": "2021-12-09",
+      "max": "2026-12-10",
+      "rows": 562798
+    }
+  },
+  "model_config": {
+    "estimator": "HistGradientBoostingClassifier",
+    "params": {
+      "max_iter": 400,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 300,
+      "l2_regularization": 10.0
+    },
+    "prob_thresh": 0.55,
+    "daily_features": [
+      "ret_1d",
+      "ret_5d",
+      "abnormal_return_1d",
+      "vol_20d",
+      "rvol_20d",
+      "rsi_14",
+      "dist_sma20_pct",
+      "dist_sma50_pct",
+      "dist_sma200_pct",
+      "dist_high_20d_pct",
+      "dist_high_252d_pct",
+      "upper_wick_pct",
+      "lower_wick_pct",
+      "body_pct",
+      "sma20_vs_sma50_pct",
+      "atr_14_pct",
+      "sector_rel_ret_5d",
+      "news_x_sma20",
+      "news_x_sma50",
+      "div_adj_flag",
+      "nifty_ret_1d",
+      "india_vix",
+      "brent_ret_1d",
+      "usdinr_ret_1d",
+      "gold_ret_1d",
+      "news_score_1d",
+      "news_score_3d",
+      "news_score_7d",
+      "news_count_3d",
+      "is_fno"
+    ],
+    "intraday_features": [
+      "prev_day_ret",
+      "prev_day_rsi_14",
+      "overnight_gap_pct",
+      "ret_from_open_pct",
+      "ret_last_15m",
+      "ret_last_30m",
+      "ret_last_60m",
+      "vwap_dev_pct",
+      "rvol_15m",
+      "news_score_this_15m",
+      "news_score_prev_15m",
+      "news_score_last_60m",
+      "news_count_today",
+      "has_direct_news",
+      "is_fno"
+    ]
+  },
+  "v0_reported_metrics": {
+    "val_2025": {
+      "long": {
+        "n": 1199,
+        "win_pct": 59.0,
+        "raw_mean": 1.809,
+        "net_mean": 1.659
+      },
+      "short": {
+        "n": 1833,
+        "win_pct": 53.7,
+        "raw_mean": 0.254,
+        "net_mean": 0.104
+      }
+    },
+    "holdout_2026_tune": {
+      "long": {
+        "n": 1488,
+        "win_pct": 57.9,
+        "raw_mean": 1.362,
+        "net_mean": 1.212
+      },
+      "short": {
+        "n": 1022,
+        "win_pct": 48.9,
+        "raw_mean": -0.758,
+        "net_mean": -0.908
+      }
+    },
+    "audit_2026_cash_vs_ar": {
+      "n": 1844,
+      "unique_dates": 113,
+      "ar_mean": 1.657,
+      "cash_mean": 1.915,
+      "date_clustered_cash_mean": 1.316,
+      "date_clustered_cash_median": 0.584
+    },
+    "sandbox_dec3_9": {
+      "trades": 9,
+      "wins": 5,
+      "win_pct": 55.6,
+      "net_pnl_inr": 124.34
+    }
+  },
+  "known_v0_audit_findings": [
+    "Survivorship bias: Dec 2026 Nifty 500 list backfilled across 2021-2026.",
+    "Macro timestamp leakage: US/commodity closes merged on same date while fwd_ret_5d starts at T 15:30 IST close.",
+    "Missing label purging: last 4 trading days of train splits overlap validation start.",
+    "Target price mismatch: research target uses Close(T)->Close(T+5) instead of executable Open(T+1)->Close(T+5); evaluated abnormal return without full portfolio constraints.",
+    "Date clustering: 1,844 signals occurred across 113 dates.",
+    "Decision conflation: portfolio Exit/Reduce not separated from F&O Short.",
+    "News duplication: multi-article coverage of same event not clustered.",
+    "Naming mismatch: HistGradientBoostingClassifier stored under lgbm_* names."
+  ]
+}

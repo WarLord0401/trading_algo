@@ -1,0 +1,2585 @@
+{
+  "generated_at_utc": "2026-12-10T12:24:37Z",
+  "calendar": {
+    "start": "2024-01-01",
+    "end": "2026-12-09",
+    "days": 726
+  },
+  "best_tech_policy": "E5_atr_1_5_risk",
+  "phase_1_9b": {
+    "V0.9-Full": {
+      "experiments": {
+        "E0_current_2sl_5tp": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1089336.26,
+            "net_return_pct": 8.93,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 2.38,
+            "excess_return_pct": -10.48,
+            "max_drawdown_pct": -5.71,
+            "sharpe_ratio": 0.38,
+            "sortino_ratio": 0.41,
+            "positive_months": "18/36",
+            "bootstrap_95ci_return_pct": [
+              -13.34,
+              46.0
+            ],
+            "avg_intraday_utilization_pct": 12.26,
+            "max_intraday_utilization_pct": 458.86,
+            "avg_eod_overnight_exposure_pct": 4.45,
+            "max_eod_overnight_exposure_pct": 80.4,
+            "avg_reserved_cash_pct": 95.55,
+            "turnover_multiple": 122.28,
+            "total_fees_inr": 183018.4
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1089336.26,
+            "equity_pnl_inr": 89336.26,
+            "realized_pnl_inr": 89336.26,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 183018.4,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 1142,
+            "win_rate_pct": 35.73,
+            "profit_factor": 1.095,
+            "trade_expectancy_pct": 0.169,
+            "avg_win_pct": 4.765,
+            "avg_loss_pct": -2.385,
+            "date_clustered_expectancy_pct": -0.064,
+            "date_clustered_median_pct": -1.134,
+            "unique_entry_dates": 293,
+            "max_consecutive_losses": 30,
+            "avg_days_held": 1.56
+          },
+          "exit_reasons": {
+            "DAY1_SL": 562,
+            "DAY1_TP": 228,
+            "SL": 131,
+            "TP": 127,
+            "GAP_TP": 37,
+            "GAP_SL": 33,
+            "TIME_5D": 24
+          },
+          "rejected_signals": {
+            "GAP_FILTER": 120,
+            "DUPLICATE_TICKER": 28,
+            "SECTOR_CAP": 8,
+            "ILLIQUID": 2
+          }
+        },
+        "E1_signal_isolation_5d": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1827376.21,
+            "net_return_pct": 82.74,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 4.38,
+            "excess_return_pct": 63.32,
+            "max_drawdown_pct": -10.27,
+            "sharpe_ratio": 1.427,
+            "sortino_ratio": 1.52,
+            "positive_months": "28/36",
+            "bootstrap_95ci_return_pct": [
+              23.29,
+              185.5
+            ],
+            "avg_intraday_utilization_pct": 22.54,
+            "max_intraday_utilization_pct": 140.68,
+            "avg_eod_overnight_exposure_pct": 18.22,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 81.78,
+            "turnover_multiple": 91.97,
+            "total_fees_inr": 136510.31
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1827376.21,
+            "equity_pnl_inr": 827376.21,
+            "realized_pnl_inr": 827376.21,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 136510.31,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 658,
+            "win_rate_pct": 57.14,
+            "profit_factor": 1.848,
+            "trade_expectancy_pct": 1.914,
+            "avg_win_pct": 7.069,
+            "avg_loss_pct": -4.958,
+            "date_clustered_expectancy_pct": 1.079,
+            "date_clustered_median_pct": 0.376,
+            "unique_entry_dates": 241,
+            "max_consecutive_losses": 12,
+            "avg_days_held": 5.01
+          },
+          "exit_reasons": {
+            "TIME_5D": 658
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 314,
+            "MAX_POSITIONS": 210,
+            "GAP_FILTER": 58,
+            "SECTOR_CAP": 58,
+            "ILLIQUID": 2
+          }
+        },
+        "E2_tp_only_5tp": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1836428.02,
+            "net_return_pct": 83.64,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 3.42,
+            "excess_return_pct": 64.23,
+            "max_drawdown_pct": -7.69,
+            "sharpe_ratio": 1.538,
+            "sortino_ratio": 1.806,
+            "positive_months": "26/36",
+            "bootstrap_95ci_return_pct": [
+              28.9,
+              179.59
+            ],
+            "avg_intraday_utilization_pct": 17.64,
+            "max_intraday_utilization_pct": 298.95,
+            "avg_eod_overnight_exposure_pct": 11.99,
+            "max_eod_overnight_exposure_pct": 98.91,
+            "avg_reserved_cash_pct": 88.01,
+            "turnover_multiple": 111.31,
+            "total_fees_inr": 165464.2
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1836428.02,
+            "equity_pnl_inr": 836428.02,
+            "realized_pnl_inr": 836428.02,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 165464.2,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 789,
+            "win_rate_pct": 69.96,
+            "profit_factor": 1.928,
+            "trade_expectancy_pct": 1.582,
+            "avg_win_pct": 4.549,
+            "avg_loss_pct": -5.329,
+            "date_clustered_expectancy_pct": 0.836,
+            "date_clustered_median_pct": 2.155,
+            "unique_entry_dates": 257,
+            "max_consecutive_losses": 9,
+            "avg_days_held": 3.25
+          },
+          "exit_reasons": {
+            "TIME_5D": 293,
+            "TP": 235,
+            "DAY1_TP": 208,
+            "GAP_TP": 53
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 263,
+            "GAP_FILTER": 106,
+            "MAX_POSITIONS": 88,
+            "SECTOR_CAP": 52,
+            "ILLIQUID": 2
+          }
+        },
+        "E3_sl_only_2sl": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1217377.07,
+            "net_return_pct": 21.74,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 3.4,
+            "excess_return_pct": 2.32,
+            "max_drawdown_pct": -8.36,
+            "sharpe_ratio": 0.69,
+            "sortino_ratio": 0.727,
+            "positive_months": "21/36",
+            "bootstrap_95ci_return_pct": [
+              -9.69,
+              75.6
+            ],
+            "avg_intraday_utilization_pct": 17.52,
+            "max_intraday_utilization_pct": 174.33,
+            "avg_eod_overnight_exposure_pct": 11.09,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 88.91,
+            "turnover_multiple": 113.71,
+            "total_fees_inr": 169979.45
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1217377.07,
+            "equity_pnl_inr": 217377.07,
+            "realized_pnl_inr": 217377.07,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 169979.45,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 1010,
+            "win_rate_pct": 27.23,
+            "profit_factor": 1.219,
+            "trade_expectancy_pct": 0.423,
+            "avg_win_pct": 7.951,
+            "avg_loss_pct": -2.393,
+            "date_clustered_expectancy_pct": 0.115,
+            "date_clustered_median_pct": -2.3,
+            "unique_entry_dates": 279,
+            "max_consecutive_losses": 41,
+            "avg_days_held": 2.55
+          },
+          "exit_reasons": {
+            "DAY1_SL": 515,
+            "TIME_5D": 290,
+            "SL": 165,
+            "GAP_SL": 40
+          },
+          "rejected_signals": {
+            "GAP_FILTER": 111,
+            "MAX_POSITIONS": 87,
+            "DUPLICATE_TICKER": 69,
+            "SECTOR_CAP": 21,
+            "ILLIQUID": 2
+          }
+        },
+        "E4_wider_fixed_4sl_8tp": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1435203.32,
+            "net_return_pct": 43.52,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 3.56,
+            "excess_return_pct": 24.1,
+            "max_drawdown_pct": -7.75,
+            "sharpe_ratio": 0.907,
+            "sortino_ratio": 1.103,
+            "positive_months": "20/36",
+            "bootstrap_95ci_return_pct": [
+              -2.68,
+              133.09
+            ],
+            "avg_intraday_utilization_pct": 18.35,
+            "max_intraday_utilization_pct": 294.02,
+            "avg_eod_overnight_exposure_pct": 11.72,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 88.28,
+            "turnover_multiple": 126.78,
+            "total_fees_inr": 189227.38
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1435203.32,
+            "equity_pnl_inr": 435203.32,
+            "realized_pnl_inr": 435203.32,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 189227.38,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 987,
+            "win_rate_pct": 46.2,
+            "profit_factor": 1.306,
+            "trade_expectancy_pct": 0.792,
+            "avg_win_pct": 6.505,
+            "avg_loss_pct": -4.115,
+            "date_clustered_expectancy_pct": 0.005,
+            "date_clustered_median_pct": -0.782,
+            "unique_entry_dates": 279,
+            "max_consecutive_losses": 22,
+            "avg_days_held": 2.72
+          },
+          "exit_reasons": {
+            "DAY1_SL": 222,
+            "SL": 204,
+            "TP": 203,
+            "TIME_5D": 183,
+            "DAY1_TP": 103,
+            "GAP_SL": 41,
+            "GAP_TP": 31
+          },
+          "rejected_signals": {
+            "GAP_FILTER": 112,
+            "DUPLICATE_TICKER": 104,
+            "MAX_POSITIONS": 66,
+            "SECTOR_CAP": 29,
+            "ILLIQUID": 2
+          }
+        },
+        "E5_atr_1_5_risk": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1113509.8,
+            "net_return_pct": 11.35,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 1.1,
+            "excess_return_pct": -8.07,
+            "max_drawdown_pct": -2.4,
+            "sharpe_ratio": 1.048,
+            "sortino_ratio": 1.013,
+            "positive_months": "25/36",
+            "bootstrap_95ci_return_pct": [
+              1.05,
+              23.28
+            ],
+            "avg_intraday_utilization_pct": 5.69,
+            "max_intraday_utilization_pct": 38.78,
+            "avg_eod_overnight_exposure_pct": 4.46,
+            "max_eod_overnight_exposure_pct": 28.11,
+            "avg_reserved_cash_pct": 95.54,
+            "turnover_multiple": 20.03,
+            "total_fees_inr": 29834.87
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1113509.8,
+            "equity_pnl_inr": 113509.8,
+            "realized_pnl_inr": 113509.8,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 29834.87,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 746,
+            "win_rate_pct": 53.35,
+            "profit_factor": 1.449,
+            "trade_expectancy_pct": 1.247,
+            "avg_win_pct": 7.217,
+            "avg_loss_pct": -5.581,
+            "date_clustered_expectancy_pct": 0.297,
+            "date_clustered_median_pct": -0.49,
+            "unique_entry_dates": 258,
+            "max_consecutive_losses": 16,
+            "avg_days_held": 4.41
+          },
+          "exit_reasons": {
+            "TIME_5D": 512,
+            "SL": 113,
+            "TP": 53,
+            "DAY1_SL": 33,
+            "GAP_SL": 18,
+            "GAP_TP": 14,
+            "DAY1_TP": 3
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 261,
+            "MAX_POSITIONS": 217,
+            "GAP_FILTER": 74,
+            "ILLIQUID": 2
+          }
+        },
+        "E6_atr_2_0_risk": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1082895.74,
+            "net_return_pct": 8.29,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 0.87,
+            "excess_return_pct": -11.13,
+            "max_drawdown_pct": -2.1,
+            "sharpe_ratio": 0.975,
+            "sortino_ratio": 0.943,
+            "positive_months": "22/36",
+            "bootstrap_95ci_return_pct": [
+              0.39,
+              17.74
+            ],
+            "avg_intraday_utilization_pct": 4.47,
+            "max_intraday_utilization_pct": 29.52,
+            "avg_eod_overnight_exposure_pct": 3.56,
+            "max_eod_overnight_exposure_pct": 21.54,
+            "avg_reserved_cash_pct": 96.44,
+            "turnover_multiple": 14.43,
+            "total_fees_inr": 21492.85
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1082895.74,
+            "equity_pnl_inr": 82895.74,
+            "realized_pnl_inr": 82895.74,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 21492.85,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 700,
+            "win_rate_pct": 54.43,
+            "profit_factor": 1.461,
+            "trade_expectancy_pct": 1.277,
+            "avg_win_pct": 7.001,
+            "avg_loss_pct": -5.559,
+            "date_clustered_expectancy_pct": 0.483,
+            "date_clustered_median_pct": -0.16,
+            "unique_entry_dates": 250,
+            "max_consecutive_losses": 16,
+            "avg_days_held": 4.72
+          },
+          "exit_reasons": {
+            "TIME_5D": 581,
+            "SL": 68,
+            "TP": 21,
+            "DAY1_SL": 15,
+            "GAP_SL": 10,
+            "GAP_TP": 4,
+            "DAY1_TP": 1
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 300,
+            "MAX_POSITIONS": 235,
+            "GAP_FILTER": 63,
+            "ILLIQUID": 2
+          }
+        },
+        "E7_close_confirmed_sl": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1376836.08,
+            "net_return_pct": 37.68,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 4.02,
+            "excess_return_pct": 18.27,
+            "max_drawdown_pct": -11.47,
+            "sharpe_ratio": 0.843,
+            "sortino_ratio": 0.803,
+            "positive_months": "25/36",
+            "bootstrap_95ci_return_pct": [
+              -8.71,
+              114.79
+            ],
+            "avg_intraday_utilization_pct": 20.73,
+            "max_intraday_utilization_pct": 200.07,
+            "avg_eod_overnight_exposure_pct": 15.15,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 84.85,
+            "turnover_multiple": 111.5,
+            "total_fees_inr": 166441.21
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1376836.08,
+            "equity_pnl_inr": 376836.08,
+            "realized_pnl_inr": 376836.08,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 166441.21,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 899,
+            "win_rate_pct": 41.94,
+            "profit_factor": 1.278,
+            "trade_expectancy_pct": 0.812,
+            "avg_win_pct": 7.693,
+            "avg_loss_pct": -4.158,
+            "date_clustered_expectancy_pct": 0.446,
+            "date_clustered_median_pct": -1.453,
+            "unique_entry_dates": 274,
+            "max_consecutive_losses": 28,
+            "avg_days_held": 3.4
+          },
+          "exit_reasons": {
+            "TIME_5D": 428,
+            "DAY1_CLOSE_SL": 254,
+            "CLOSE_SL": 217
+          },
+          "rejected_signals": {
+            "MAX_POSITIONS": 139,
+            "DUPLICATE_TICKER": 122,
+            "GAP_FILTER": 104,
+            "SECTOR_CAP": 34,
+            "ILLIQUID": 2
+          }
+        }
+      },
+      "counterfactual_sl_recovery": {
+        "n_sl_trades": 726,
+        "pct_recovered_above_entry_5d": 94.63,
+        "pct_day5_profitable_after_cost": 49.86,
+        "pct_reached_5pct_tp_5d": 46.28,
+        "mean_e0_net_ret_pct": -2.407,
+        "mean_day5_net_ret_pct": 0.749,
+        "mean_additional_adverse_excursion_pct": -4.361,
+        "recovery_day_distribution": {
+          "Day_1": 541,
+          "Day_2": 79,
+          "Day_3": 36,
+          "Day_4": 20,
+          "Day_5": 11
+        },
+        "by_atr_quartile": {
+          "Q1_Low": {
+            "n": 182,
+            "pct_recovered_entry": 92.86,
+            "pct_day5_profitable": 45.05,
+            "mean_day5_net_ret_pct": -0.193,
+            "mean_e0_net_ret_pct": -2.359
+          },
+          "Q2": {
+            "n": 181,
+            "pct_recovered_entry": 94.48,
+            "pct_day5_profitable": 50.28,
+            "mean_day5_net_ret_pct": 1.36,
+            "mean_e0_net_ret_pct": -2.435
+          },
+          "Q3": {
+            "n": 181,
+            "pct_recovered_entry": 97.24,
+            "pct_day5_profitable": 56.91,
+            "mean_day5_net_ret_pct": 1.619,
+            "mean_e0_net_ret_pct": -2.383
+          },
+          "Q4_High": {
+            "n": 182,
+            "pct_recovered_entry": 93.96,
+            "pct_day5_profitable": 47.25,
+            "mean_day5_net_ret_pct": 0.22,
+            "mean_e0_net_ret_pct": -2.45
+          }
+        },
+        "by_vix_regime": {
+          "High (>18)": {
+            "n": 113,
+            "pct_recovered_entry": 91.15,
+            "pct_day5_profitable": 53.1,
+            "mean_day5_net_ret_pct": 2.086,
+            "mean_e0_net_ret_pct": -2.34
+          },
+          "Low (<13)": {
+            "n": 58,
+            "pct_recovered_entry": 86.21,
+            "pct_day5_profitable": 29.31,
+            "mean_day5_net_ret_pct": -1.901,
+            "mean_e0_net_ret_pct": -2.7
+          },
+          "Mid (13-18)": {
+            "n": 555,
+            "pct_recovered_entry": 96.22,
+            "pct_day5_profitable": 51.35,
+            "mean_day5_net_ret_pct": 0.754,
+            "mean_e0_net_ret_pct": -2.389
+          }
+        },
+        "by_stock_trend": {
+          "Downtrend (<=SMA50)": {
+            "n": 562,
+            "pct_recovered_entry": 95.2,
+            "pct_day5_profitable": 51.07,
+            "mean_day5_net_ret_pct": 0.912,
+            "mean_e0_net_ret_pct": -2.393
+          },
+          "Uptrend (>SMA50)": {
+            "n": 164,
+            "pct_recovered_entry": 92.68,
+            "pct_day5_profitable": 45.73,
+            "mean_day5_net_ret_pct": 0.19,
+            "mean_e0_net_ret_pct": -2.453
+          }
+        },
+        "by_nifty_regime": {
+          "Nifty Bear (<=SMA50)": {
+            "n": 468,
+            "pct_recovered_entry": 95.51,
+            "pct_day5_profitable": 51.71,
+            "mean_day5_net_ret_pct": 0.749,
+            "mean_e0_net_ret_pct": -2.337
+          },
+          "Nifty Bull (>SMA50)": {
+            "n": 258,
+            "pct_recovered_entry": 93.02,
+            "pct_day5_profitable": 46.51,
+            "mean_day5_net_ret_pct": 0.75,
+            "mean_e0_net_ret_pct": -2.534
+          }
+        }
+      }
+    },
+    "V0.9-Tech": {
+      "experiments": {
+        "E0_current_2sl_5tp": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1151774.76,
+            "net_return_pct": 15.18,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 1.79,
+            "excess_return_pct": -4.24,
+            "max_drawdown_pct": -5.44,
+            "sharpe_ratio": 0.599,
+            "sortino_ratio": 0.792,
+            "positive_months": "19/36",
+            "bootstrap_95ci_return_pct": [
+              -7.94,
+              52.35
+            ],
+            "avg_intraday_utilization_pct": 9.2,
+            "max_intraday_utilization_pct": 394.04,
+            "avg_eod_overnight_exposure_pct": 2.88,
+            "max_eod_overnight_exposure_pct": 75.2,
+            "avg_reserved_cash_pct": 97.12,
+            "turnover_multiple": 99.27,
+            "total_fees_inr": 148455.84
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1151774.76,
+            "equity_pnl_inr": 151774.76,
+            "realized_pnl_inr": 151774.76,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 148455.84,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 923,
+            "win_rate_pct": 38.14,
+            "profit_factor": 1.204,
+            "trade_expectancy_pct": 0.331,
+            "avg_win_pct": 4.79,
+            "avg_loss_pct": -2.417,
+            "date_clustered_expectancy_pct": -0.133,
+            "date_clustered_median_pct": -2.3,
+            "unique_entry_dates": 280,
+            "max_consecutive_losses": 40,
+            "avg_days_held": 1.45
+          },
+          "exit_reasons": {
+            "DAY1_SL": 440,
+            "DAY1_TP": 233,
+            "SL": 99,
+            "TP": 95,
+            "GAP_SL": 28,
+            "GAP_TP": 16,
+            "TIME_5D": 12
+          },
+          "rejected_signals": {
+            "GAP_FILTER": 78,
+            "DUPLICATE_TICKER": 17
+          }
+        },
+        "E1_signal_isolation_5d": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1481236.17,
+            "net_return_pct": 48.12,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 3.27,
+            "excess_return_pct": 28.71,
+            "max_drawdown_pct": -9.98,
+            "sharpe_ratio": 1.112,
+            "sortino_ratio": 1.116,
+            "positive_months": "25/36",
+            "bootstrap_95ci_return_pct": [
+              5.56,
+              121.41
+            ],
+            "avg_intraday_utilization_pct": 16.83,
+            "max_intraday_utilization_pct": 144.95,
+            "avg_eod_overnight_exposure_pct": 13.58,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 86.42,
+            "turnover_multiple": 62.17,
+            "total_fees_inr": 92398.15
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1481236.17,
+            "equity_pnl_inr": 481236.17,
+            "realized_pnl_inr": 481236.17,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 92398.15,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 491,
+            "win_rate_pct": 57.03,
+            "profit_factor": 1.637,
+            "trade_expectancy_pct": 1.678,
+            "avg_win_pct": 7.155,
+            "avg_loss_pct": -5.589,
+            "date_clustered_expectancy_pct": 1.394,
+            "date_clustered_median_pct": 0.712,
+            "unique_entry_dates": 229,
+            "max_consecutive_losses": 13,
+            "avg_days_held": 5.0
+          },
+          "exit_reasons": {
+            "TIME_5D": 491
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 250,
+            "MAX_POSITIONS": 182,
+            "GAP_FILTER": 61,
+            "SECTOR_CAP": 34
+          }
+        },
+        "E2_tp_only_5tp": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1656808.04,
+            "net_return_pct": 65.68,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 2.59,
+            "excess_return_pct": 46.26,
+            "max_drawdown_pct": -8.57,
+            "sharpe_ratio": 1.301,
+            "sortino_ratio": 1.528,
+            "positive_months": "25/36",
+            "bootstrap_95ci_return_pct": [
+              15.99,
+              150.48
+            ],
+            "avg_intraday_utilization_pct": 13.33,
+            "max_intraday_utilization_pct": 282.96,
+            "avg_eod_overnight_exposure_pct": 8.77,
+            "max_eod_overnight_exposure_pct": 98.89,
+            "avg_reserved_cash_pct": 91.23,
+            "turnover_multiple": 84.61,
+            "total_fees_inr": 125740.13
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1656808.04,
+            "equity_pnl_inr": 656808.04,
+            "realized_pnl_inr": 656808.04,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 125740.13,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 633,
+            "win_rate_pct": 72.83,
+            "profit_factor": 1.9,
+            "trade_expectancy_pct": 1.645,
+            "avg_win_pct": 4.569,
+            "avg_loss_pct": -6.193,
+            "date_clustered_expectancy_pct": 0.974,
+            "date_clustered_median_pct": 3.702,
+            "unique_entry_dates": 244,
+            "max_consecutive_losses": 9,
+            "avg_days_held": 3.06
+          },
+          "exit_reasons": {
+            "TIME_5D": 213,
+            "TP": 196,
+            "DAY1_TP": 194,
+            "GAP_TP": 30
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 218,
+            "GAP_FILTER": 70,
+            "MAX_POSITIONS": 70,
+            "SECTOR_CAP": 27
+          }
+        },
+        "E3_sl_only_2sl": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1152025.42,
+            "net_return_pct": 15.2,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 2.58,
+            "excess_return_pct": -4.21,
+            "max_drawdown_pct": -9.81,
+            "sharpe_ratio": 0.538,
+            "sortino_ratio": 0.547,
+            "positive_months": "21/36",
+            "bootstrap_95ci_return_pct": [
+              -14.34,
+              55.53
+            ],
+            "avg_intraday_utilization_pct": 13.31,
+            "max_intraday_utilization_pct": 190.29,
+            "avg_eod_overnight_exposure_pct": 8.32,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 91.68,
+            "turnover_multiple": 85.12,
+            "total_fees_inr": 127261.6
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1152025.42,
+            "equity_pnl_inr": 152025.42,
+            "realized_pnl_inr": 152025.42,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 127261.6,
+            "diff_inr": -0.0
+          },
+          "trades": {
+            "n_trades": 788,
+            "win_rate_pct": 27.28,
+            "profit_factor": 1.201,
+            "trade_expectancy_pct": 0.392,
+            "avg_win_pct": 7.917,
+            "avg_loss_pct": -2.431,
+            "date_clustered_expectancy_pct": 0.349,
+            "date_clustered_median_pct": -2.3,
+            "unique_entry_dates": 266,
+            "max_consecutive_losses": 64,
+            "avg_days_held": 2.49
+          },
+          "exit_reasons": {
+            "DAY1_SL": 405,
+            "TIME_5D": 223,
+            "SL": 126,
+            "GAP_SL": 34
+          },
+          "rejected_signals": {
+            "MAX_POSITIONS": 94,
+            "GAP_FILTER": 74,
+            "DUPLICATE_TICKER": 42,
+            "SECTOR_CAP": 20
+          }
+        },
+        "E4_wider_fixed_4sl_8tp": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1348993.72,
+            "net_return_pct": 34.9,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 2.66,
+            "excess_return_pct": 15.48,
+            "max_drawdown_pct": -9.98,
+            "sharpe_ratio": 0.788,
+            "sortino_ratio": 1.055,
+            "positive_months": "20/36",
+            "bootstrap_95ci_return_pct": [
+              -5.37,
+              112.17
+            ],
+            "avg_intraday_utilization_pct": 13.72,
+            "max_intraday_utilization_pct": 303.43,
+            "avg_eod_overnight_exposure_pct": 8.44,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 91.56,
+            "turnover_multiple": 96.59,
+            "total_fees_inr": 144147.72
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1348993.72,
+            "equity_pnl_inr": 348993.72,
+            "realized_pnl_inr": 348993.72,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 144147.72,
+            "diff_inr": -0.0
+          },
+          "trades": {
+            "n_trades": 785,
+            "win_rate_pct": 46.24,
+            "profit_factor": 1.312,
+            "trade_expectancy_pct": 0.837,
+            "avg_win_pct": 6.757,
+            "avg_loss_pct": -4.256,
+            "date_clustered_expectancy_pct": 0.179,
+            "date_clustered_median_pct": -1.485,
+            "unique_entry_dates": 263,
+            "max_consecutive_losses": 24,
+            "avg_days_held": 2.56
+          },
+          "exit_reasons": {
+            "DAY1_SL": 190,
+            "TP": 159,
+            "SL": 157,
+            "TIME_5D": 118,
+            "DAY1_TP": 97,
+            "GAP_SL": 37,
+            "GAP_TP": 27
+          },
+          "rejected_signals": {
+            "GAP_FILTER": 72,
+            "DUPLICATE_TICKER": 72,
+            "MAX_POSITIONS": 63,
+            "SECTOR_CAP": 26
+          }
+        },
+        "E5_atr_1_5_risk": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1080985.66,
+            "net_return_pct": 8.1,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 0.77,
+            "excess_return_pct": -11.32,
+            "max_drawdown_pct": -2.58,
+            "sharpe_ratio": 0.912,
+            "sortino_ratio": 0.838,
+            "positive_months": "23/36",
+            "bootstrap_95ci_return_pct": [
+              -1.2,
+              19.03
+            ],
+            "avg_intraday_utilization_pct": 3.97,
+            "max_intraday_utilization_pct": 36.92,
+            "avg_eod_overnight_exposure_pct": 3.11,
+            "max_eod_overnight_exposure_pct": 26.3,
+            "avg_reserved_cash_pct": 96.89,
+            "turnover_multiple": 14.1,
+            "total_fees_inr": 20999.68
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1080985.66,
+            "equity_pnl_inr": 80985.66,
+            "realized_pnl_inr": 80985.66,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 20999.68,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 569,
+            "win_rate_pct": 54.83,
+            "profit_factor": 1.405,
+            "trade_expectancy_pct": 1.27,
+            "avg_win_pct": 7.61,
+            "avg_loss_pct": -6.427,
+            "date_clustered_expectancy_pct": 1.03,
+            "date_clustered_median_pct": 0.293,
+            "unique_entry_dates": 236,
+            "max_consecutive_losses": 26,
+            "avg_days_held": 4.36
+          },
+          "exit_reasons": {
+            "TIME_5D": 383,
+            "SL": 86,
+            "TP": 39,
+            "DAY1_SL": 29,
+            "GAP_SL": 22,
+            "GAP_TP": 7,
+            "DAY1_TP": 3
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 197,
+            "MAX_POSITIONS": 196,
+            "GAP_FILTER": 56
+          }
+        },
+        "E6_atr_2_0_risk": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1062902.87,
+            "net_return_pct": 6.29,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 0.62,
+            "excess_return_pct": -13.13,
+            "max_drawdown_pct": -2.07,
+            "sharpe_ratio": 0.901,
+            "sortino_ratio": 0.826,
+            "positive_months": "23/36",
+            "bootstrap_95ci_return_pct": [
+              -1.01,
+              14.89
+            ],
+            "avg_intraday_utilization_pct": 3.19,
+            "max_intraday_utilization_pct": 30.54,
+            "avg_eod_overnight_exposure_pct": 2.55,
+            "max_eod_overnight_exposure_pct": 21.15,
+            "avg_reserved_cash_pct": 97.45,
+            "turnover_multiple": 10.4,
+            "total_fees_inr": 15479.9
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1062902.87,
+            "equity_pnl_inr": 62902.87,
+            "realized_pnl_inr": 62902.87,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 15479.9,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 534,
+            "win_rate_pct": 56.37,
+            "profit_factor": 1.432,
+            "trade_expectancy_pct": 1.301,
+            "avg_win_pct": 7.378,
+            "avg_loss_pct": -6.551,
+            "date_clustered_expectancy_pct": 1.155,
+            "date_clustered_median_pct": 0.56,
+            "unique_entry_dates": 227,
+            "max_consecutive_losses": 22,
+            "avg_days_held": 4.65
+          },
+          "exit_reasons": {
+            "TIME_5D": 432,
+            "SL": 52,
+            "DAY1_SL": 21,
+            "TP": 15,
+            "GAP_SL": 11,
+            "GAP_TP": 3
+          },
+          "rejected_signals": {
+            "DUPLICATE_TICKER": 227,
+            "MAX_POSITIONS": 200,
+            "GAP_FILTER": 57
+          }
+        },
+        "E7_close_confirmed_sl": {
+          "portfolio": {
+            "calendar_start": "2024-01-01",
+            "calendar_end": "2026-12-09",
+            "calendar_days": 726,
+            "initial_capital": 1000000.0,
+            "final_equity": 1277756.59,
+            "net_return_pct": 27.78,
+            "benchmark_return_pct": 19.42,
+            "exposure_matched_bench_pct": 3.06,
+            "excess_return_pct": 8.36,
+            "max_drawdown_pct": -14.82,
+            "sharpe_ratio": 0.71,
+            "sortino_ratio": 0.657,
+            "positive_months": "22/36",
+            "bootstrap_95ci_return_pct": [
+              -10.66,
+              91.87
+            ],
+            "avg_intraday_utilization_pct": 15.78,
+            "max_intraday_utilization_pct": 177.75,
+            "avg_eod_overnight_exposure_pct": 11.52,
+            "max_eod_overnight_exposure_pct": 100.0,
+            "avg_reserved_cash_pct": 88.48,
+            "turnover_multiple": 80.78,
+            "total_fees_inr": 120565.37
+          },
+          "reconciliation": {
+            "ok": true,
+            "initial_capital": 1000000.0,
+            "final_equity": 1277756.59,
+            "equity_pnl_inr": 277756.59,
+            "realized_pnl_inr": 277756.59,
+            "unrealized_pnl_inr": 0.0,
+            "total_fees_inr": 120565.37,
+            "diff_inr": 0.0
+          },
+          "trades": {
+            "n_trades": 688,
+            "win_rate_pct": 42.73,
+            "profit_factor": 1.271,
+            "trade_expectancy_pct": 0.783,
+            "avg_win_pct": 7.763,
+            "avg_loss_pct": -4.425,
+            "date_clustered_expectancy_pct": 0.715,
+            "date_clustered_median_pct": -1.922,
+            "unique_entry_dates": 259,
+            "max_consecutive_losses": 44,
+            "avg_days_held": 3.38
+          },
+          "exit_reasons": {
+            "TIME_5D": 322,
+            "DAY1_CLOSE_SL": 188,
+            "CLOSE_SL": 178
+          },
+          "rejected_signals": {
+            "MAX_POSITIONS": 146,
+            "DUPLICATE_TICKER": 76,
+            "GAP_FILTER": 67,
+            "INSUFFICIENT_CASH_OR_LIQUIDITY": 26,
+            "SECTOR_CAP": 15
+          }
+        }
+      },
+      "counterfactual_sl_recovery": {
+        "n_sl_trades": 567,
+        "pct_recovered_above_entry_5d": 94.89,
+        "pct_day5_profitable_after_cost": 50.79,
+        "pct_reached_5pct_tp_5d": 46.91,
+        "mean_e0_net_ret_pct": -2.431,
+        "mean_day5_net_ret_pct": 0.602,
+        "mean_additional_adverse_excursion_pct": -5.028,
+        "recovery_day_distribution": {
+          "Day_1": 425,
+          "Day_2": 70,
+          "Day_3": 23,
+          "Day_4": 12,
+          "Day_5": 8
+        },
+        "by_atr_quartile": {
+          "Q1_Low": {
+            "n": 142,
+            "pct_recovered_entry": 93.66,
+            "pct_day5_profitable": 45.07,
+            "mean_day5_net_ret_pct": -0.094,
+            "mean_e0_net_ret_pct": -2.506
+          },
+          "Q2": {
+            "n": 142,
+            "pct_recovered_entry": 93.66,
+            "pct_day5_profitable": 60.56,
+            "mean_day5_net_ret_pct": 2.12,
+            "mean_e0_net_ret_pct": -2.391
+          },
+          "Q3": {
+            "n": 141,
+            "pct_recovered_entry": 94.33,
+            "pct_day5_profitable": 46.81,
+            "mean_day5_net_ret_pct": 0.037,
+            "mean_e0_net_ret_pct": -2.432
+          },
+          "Q4_High": {
+            "n": 142,
+            "pct_recovered_entry": 97.89,
+            "pct_day5_profitable": 50.7,
+            "mean_day5_net_ret_pct": 0.339,
+            "mean_e0_net_ret_pct": -2.396
+          }
+        },
+        "by_vix_regime": {
+          "High (>18)": {
+            "n": 78,
+            "pct_recovered_entry": 97.44,
+            "pct_day5_profitable": 65.38,
+            "mean_day5_net_ret_pct": 3.096,
+            "mean_e0_net_ret_pct": -2.4
+          },
+          "Low (<13)": {
+            "n": 58,
+            "pct_recovered_entry": 81.03,
+            "pct_day5_profitable": 32.76,
+            "mean_day5_net_ret_pct": -2.623,
+            "mean_e0_net_ret_pct": -2.624
+          },
+          "Mid (13-18)": {
+            "n": 431,
+            "pct_recovered_entry": 96.29,
+            "pct_day5_profitable": 50.58,
+            "mean_day5_net_ret_pct": 0.584,
+            "mean_e0_net_ret_pct": -2.411
+          }
+        },
+        "by_stock_trend": {
+          "Downtrend (<=SMA50)": {
+            "n": 450,
+            "pct_recovered_entry": 95.33,
+            "pct_day5_profitable": 54.0,
+            "mean_day5_net_ret_pct": 0.951,
+            "mean_e0_net_ret_pct": -2.432
+          },
+          "Uptrend (>SMA50)": {
+            "n": 117,
+            "pct_recovered_entry": 93.16,
+            "pct_day5_profitable": 38.46,
+            "mean_day5_net_ret_pct": -0.742,
+            "mean_e0_net_ret_pct": -2.428
+          }
+        },
+        "by_nifty_regime": {
+          "Nifty Bear (<=SMA50)": {
+            "n": 382,
+            "pct_recovered_entry": 97.12,
+            "pct_day5_profitable": 53.66,
+            "mean_day5_net_ret_pct": 0.723,
+            "mean_e0_net_ret_pct": -2.373
+          },
+          "Nifty Bull (>SMA50)": {
+            "n": 185,
+            "pct_recovered_entry": 90.27,
+            "pct_day5_profitable": 44.86,
+            "mean_day5_net_ret_pct": 0.35,
+            "mean_e0_net_ret_pct": -2.552
+          }
+        }
+      }
+    }
+  },
+  "phase_1_9c": {
+    "V0.9-Full": {
+      "P_AR5D_gt_1_5": {
+        "base_rate_pct": 33.64,
+        "brier_score": 0.22283,
+        "climatology_brier": 0.22325,
+        "brier_skill_score": 0.0019,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 40653,
+            "precision_pct": 39.74
+          },
+          "0.45": {
+            "n": 11413,
+            "precision_pct": 42.85
+          },
+          "0.5": {
+            "n": 3731,
+            "precision_pct": 46.21
+          },
+          "0.55": {
+            "n": 1300,
+            "precision_pct": 50.77
+          },
+          "0.6": {
+            "n": 418,
+            "precision_pct": 55.26
+          }
+        }
+      },
+      "P_R5D_gt_0_30_cost": {
+        "base_rate_pct": 45.15,
+        "brier_score": 0.26065,
+        "climatology_brier": 0.24765,
+        "brier_skill_score": -0.0525,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 40653,
+            "precision_pct": 51.97
+          },
+          "0.45": {
+            "n": 11413,
+            "precision_pct": 56.29
+          },
+          "0.5": {
+            "n": 3731,
+            "precision_pct": 61.08
+          },
+          "0.55": {
+            "n": 1300,
+            "precision_pct": 64.23
+          },
+          "0.6": {
+            "n": 418,
+            "precision_pct": 67.22
+          }
+        }
+      },
+      "P_TP_before_SL": {
+        "base_rate_pct": 19.86,
+        "brier_score": 0.17658,
+        "climatology_brier": 0.15914,
+        "brier_skill_score": -0.1096,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 40653,
+            "precision_pct": 26.93
+          },
+          "0.45": {
+            "n": 11413,
+            "precision_pct": 29.29
+          },
+          "0.5": {
+            "n": 3731,
+            "precision_pct": 32.4
+          },
+          "0.55": {
+            "n": 1300,
+            "precision_pct": 35.38
+          },
+          "0.6": {
+            "n": 418,
+            "precision_pct": 39.47
+          }
+        }
+      }
+    },
+    "V0.9-Tech": {
+      "P_AR5D_gt_1_5": {
+        "base_rate_pct": 33.64,
+        "brier_score": 0.22237,
+        "climatology_brier": 0.22325,
+        "brier_skill_score": 0.0039,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 31452,
+            "precision_pct": 40.4
+          },
+          "0.45": {
+            "n": 8074,
+            "precision_pct": 44.85
+          },
+          "0.5": {
+            "n": 2814,
+            "precision_pct": 48.22
+          },
+          "0.55": {
+            "n": 1018,
+            "precision_pct": 50.29
+          },
+          "0.6": {
+            "n": 367,
+            "precision_pct": 51.23
+          }
+        }
+      },
+      "P_R5D_gt_0_30_cost": {
+        "base_rate_pct": 45.15,
+        "brier_score": 0.26074,
+        "climatology_brier": 0.24765,
+        "brier_skill_score": -0.0529,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 31452,
+            "precision_pct": 52.16
+          },
+          "0.45": {
+            "n": 8074,
+            "precision_pct": 57.62
+          },
+          "0.5": {
+            "n": 2814,
+            "precision_pct": 61.58
+          },
+          "0.55": {
+            "n": 1018,
+            "precision_pct": 64.73
+          },
+          "0.6": {
+            "n": 367,
+            "precision_pct": 65.4
+          }
+        }
+      },
+      "P_TP_before_SL": {
+        "base_rate_pct": 19.86,
+        "brier_score": 0.17609,
+        "climatology_brier": 0.15914,
+        "brier_skill_score": -0.1065,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 31452,
+            "precision_pct": 27.42
+          },
+          "0.45": {
+            "n": 8074,
+            "precision_pct": 29.76
+          },
+          "0.5": {
+            "n": 2814,
+            "precision_pct": 33.05
+          },
+          "0.55": {
+            "n": 1018,
+            "precision_pct": 36.74
+          },
+          "0.6": {
+            "n": 367,
+            "precision_pct": 39.51
+          }
+        }
+      }
+    },
+    "baselines_2025_2026": {
+      "simple_logistic_ar15": {
+        "base_rate_pct": 33.01,
+        "brier_score": 0.22091,
+        "climatology_brier": 0.22112,
+        "brier_skill_score": 0.0009,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 1943,
+            "precision_pct": 38.55
+          },
+          "0.45": {
+            "n": 101,
+            "precision_pct": 46.53
+          },
+          "0.5": {
+            "n": 32,
+            "precision_pct": 71.88
+          },
+          "0.55": {
+            "n": 1,
+            "precision_pct": 100.0
+          },
+          "0.6": {
+            "n": 0,
+            "precision_pct": null
+          }
+        }
+      },
+      "v09_tech_ar15": {
+        "base_rate_pct": 33.01,
+        "brier_score": 0.2203,
+        "climatology_brier": 0.22112,
+        "brier_skill_score": 0.0037,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 15954,
+            "precision_pct": 40.03
+          },
+          "0.45": {
+            "n": 4727,
+            "precision_pct": 43.9
+          },
+          "0.5": {
+            "n": 1760,
+            "precision_pct": 47.05
+          },
+          "0.55": {
+            "n": 642,
+            "precision_pct": 50.47
+          },
+          "0.6": {
+            "n": 233,
+            "precision_pct": 51.5
+          }
+        }
+      },
+      "causal_oof_meta_tp_before_sl": {
+        "base_rate_pct": 19.14,
+        "brier_score": 0.15222,
+        "climatology_brier": 0.15478,
+        "brier_skill_score": 0.0165,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 998,
+            "precision_pct": 32.67
+          },
+          "0.45": {
+            "n": 441,
+            "precision_pct": 34.01
+          },
+          "0.5": {
+            "n": 196,
+            "precision_pct": 32.65
+          },
+          "0.55": {
+            "n": 85,
+            "precision_pct": 31.76
+          },
+          "0.6": {
+            "n": 49,
+            "precision_pct": 38.78
+          }
+        }
+      },
+      "v09_tech_tp_before_sl": {
+        "base_rate_pct": 19.14,
+        "brier_score": 0.17226,
+        "climatology_brier": 0.15478,
+        "brier_skill_score": -0.1129,
+        "precision_by_threshold": {
+          "0.4": {
+            "n": 15954,
+            "precision_pct": 27.75
+          },
+          "0.45": {
+            "n": 4727,
+            "precision_pct": 30.08
+          },
+          "0.5": {
+            "n": 1760,
+            "precision_pct": 33.3
+          },
+          "0.55": {
+            "n": 642,
+            "precision_pct": 35.83
+          },
+          "0.6": {
+            "n": 233,
+            "precision_pct": 38.63
+          }
+        }
+      }
+    }
+  },
+  "phase_1_9d": {
+    "regime_breakdowns": {
+      "V0.9-Full": {
+        "stock_trend": {
+          "Downtrend (<=SMA50)": {
+            "n_signals": 1039,
+            "mean_fwd_abs_ret_5d": 3.363,
+            "mean_fwd_ar_5d": 2.247,
+            "tp_before_sl_pct": 37.63
+          },
+          "Uptrend (>SMA50)": {
+            "n_signals": 261,
+            "mean_fwd_abs_ret_5d": 2.221,
+            "mean_fwd_ar_5d": 1.93,
+            "tp_before_sl_pct": 26.44
+          }
+        },
+        "nifty_regime": {
+          "Nifty Bear (<=SMA50)": {
+            "n_signals": 852,
+            "mean_fwd_abs_ret_5d": 3.444,
+            "mean_fwd_ar_5d": 2.217,
+            "tp_before_sl_pct": 36.74
+          },
+          "Nifty Bull (>SMA50)": {
+            "n_signals": 448,
+            "mean_fwd_abs_ret_5d": 2.545,
+            "mean_fwd_ar_5d": 2.119,
+            "tp_before_sl_pct": 32.81
+          }
+        },
+        "vix_regime": {
+          "High (>18)": {
+            "n_signals": 225,
+            "mean_fwd_abs_ret_5d": 5.12,
+            "mean_fwd_ar_5d": 2.865,
+            "tp_before_sl_pct": 32.44
+          },
+          "Low (<13)": {
+            "n_signals": 116,
+            "mean_fwd_abs_ret_5d": 0.303,
+            "mean_fwd_ar_5d": 0.124,
+            "tp_before_sl_pct": 31.03
+          },
+          "Mid (13-18)": {
+            "n_signals": 959,
+            "mean_fwd_abs_ret_5d": 3.01,
+            "mean_fwd_ar_5d": 2.272,
+            "tp_before_sl_pct": 36.6
+          }
+        },
+        "breadth_regime": {
+          "Broad (>50% >SMA50)": {
+            "n_signals": 319,
+            "mean_fwd_abs_ret_5d": 0.737,
+            "mean_fwd_ar_5d": 0.925,
+            "tp_before_sl_pct": 26.02
+          },
+          "Narrow (<=50% >SMA50)": {
+            "n_signals": 981,
+            "mean_fwd_abs_ret_5d": 3.913,
+            "mean_fwd_ar_5d": 2.592,
+            "tp_before_sl_pct": 38.43
+          }
+        },
+        "atr_quartile": {
+          "Q1_Low": {
+            "n_signals": 325,
+            "mean_fwd_abs_ret_5d": 2.613,
+            "mean_fwd_ar_5d": 1.85,
+            "tp_before_sl_pct": 32.31
+          },
+          "Q2": {
+            "n_signals": 325,
+            "mean_fwd_abs_ret_5d": 3.469,
+            "mean_fwd_ar_5d": 2.335,
+            "tp_before_sl_pct": 36.31
+          },
+          "Q3": {
+            "n_signals": 325,
+            "mean_fwd_abs_ret_5d": 3.612,
+            "mean_fwd_ar_5d": 2.432,
+            "tp_before_sl_pct": 36.92
+          },
+          "Q4_High": {
+            "n_signals": 325,
+            "mean_fwd_abs_ret_5d": 2.842,
+            "mean_fwd_ar_5d": 2.115,
+            "tp_before_sl_pct": 36.0
+          }
+        }
+      },
+      "V0.9-Tech": {
+        "stock_trend": {
+          "Downtrend (<=SMA50)": {
+            "n_signals": 819,
+            "mean_fwd_abs_ret_5d": 3.132,
+            "mean_fwd_ar_5d": 2.109,
+            "tp_before_sl_pct": 37.97
+          },
+          "Uptrend (>SMA50)": {
+            "n_signals": 199,
+            "mean_fwd_abs_ret_5d": 2.419,
+            "mean_fwd_ar_5d": 2.041,
+            "tp_before_sl_pct": 31.66
+          }
+        },
+        "nifty_regime": {
+          "Nifty Bear (<=SMA50)": {
+            "n_signals": 687,
+            "mean_fwd_abs_ret_5d": 3.17,
+            "mean_fwd_ar_5d": 2.026,
+            "tp_before_sl_pct": 37.12
+          },
+          "Nifty Bull (>SMA50)": {
+            "n_signals": 331,
+            "mean_fwd_abs_ret_5d": 2.624,
+            "mean_fwd_ar_5d": 2.241,
+            "tp_before_sl_pct": 35.95
+          }
+        },
+        "vix_regime": {
+          "High (>18)": {
+            "n_signals": 165,
+            "mean_fwd_abs_ret_5d": 4.805,
+            "mean_fwd_ar_5d": 2.394,
+            "tp_before_sl_pct": 37.58
+          },
+          "Low (<13)": {
+            "n_signals": 106,
+            "mean_fwd_abs_ret_5d": 0.457,
+            "mean_fwd_ar_5d": 0.556,
+            "tp_before_sl_pct": 29.25
+          },
+          "Mid (13-18)": {
+            "n_signals": 747,
+            "mean_fwd_abs_ret_5d": 2.952,
+            "mean_fwd_ar_5d": 2.248,
+            "tp_before_sl_pct": 37.62
+          }
+        },
+        "breadth_regime": {
+          "Broad (>50% >SMA50)": {
+            "n_signals": 214,
+            "mean_fwd_abs_ret_5d": 0.767,
+            "mean_fwd_ar_5d": 0.878,
+            "tp_before_sl_pct": 30.37
+          },
+          "Narrow (<=50% >SMA50)": {
+            "n_signals": 804,
+            "mean_fwd_abs_ret_5d": 3.585,
+            "mean_fwd_ar_5d": 2.42,
+            "tp_before_sl_pct": 38.43
+          }
+        },
+        "atr_quartile": {
+          "Q1_Low": {
+            "n_signals": 255,
+            "mean_fwd_abs_ret_5d": 2.436,
+            "mean_fwd_ar_5d": 1.784,
+            "tp_before_sl_pct": 34.9
+          },
+          "Q2": {
+            "n_signals": 254,
+            "mean_fwd_abs_ret_5d": 3.496,
+            "mean_fwd_ar_5d": 2.402,
+            "tp_before_sl_pct": 35.04
+          },
+          "Q3": {
+            "n_signals": 254,
+            "mean_fwd_abs_ret_5d": 2.758,
+            "mean_fwd_ar_5d": 1.785,
+            "tp_before_sl_pct": 42.91
+          },
+          "Q4_High": {
+            "n_signals": 255,
+            "mean_fwd_abs_ret_5d": 3.282,
+            "mean_fwd_ar_5d": 2.412,
+            "tp_before_sl_pct": 34.12
+          }
+        }
+      }
+    },
+    "news_isolation": {
+      "N0_tech_only": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1080985.66,
+          "net_return_pct": 8.1,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 0.77,
+          "excess_return_pct": -11.32,
+          "max_drawdown_pct": -2.58,
+          "sharpe_ratio": 0.912,
+          "sortino_ratio": 0.838,
+          "positive_months": "23/36",
+          "bootstrap_95ci_return_pct": [
+            -1.2,
+            19.03
+          ],
+          "avg_intraday_utilization_pct": 3.97,
+          "max_intraday_utilization_pct": 36.92,
+          "avg_eod_overnight_exposure_pct": 3.11,
+          "max_eod_overnight_exposure_pct": 26.3,
+          "avg_reserved_cash_pct": 96.89,
+          "turnover_multiple": 14.1,
+          "total_fees_inr": 20999.68
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1080985.66,
+          "equity_pnl_inr": 80985.66,
+          "realized_pnl_inr": 80985.66,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 20999.68,
+          "diff_inr": 0.0
+        },
+        "trades": {
+          "n_trades": 569,
+          "win_rate_pct": 54.83,
+          "profit_factor": 1.405,
+          "trade_expectancy_pct": 1.27,
+          "avg_win_pct": 7.61,
+          "avg_loss_pct": -6.427,
+          "date_clustered_expectancy_pct": 1.03,
+          "date_clustered_median_pct": 0.293,
+          "unique_entry_dates": 236,
+          "max_consecutive_losses": 26,
+          "avg_days_held": 4.36
+        },
+        "exit_reasons": {
+          "TIME_5D": 383,
+          "SL": 86,
+          "TP": 39,
+          "DAY1_SL": 29,
+          "GAP_SL": 22,
+          "GAP_TP": 7,
+          "DAY1_TP": 3
+        },
+        "rejected_signals": {
+          "DUPLICATE_TICKER": 197,
+          "MAX_POSITIONS": 196,
+          "GAP_FILTER": 56
+        }
+      },
+      "N1_tech_plus_direct_news": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1093616.35,
+          "net_return_pct": 9.36,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 0.91,
+          "excess_return_pct": -10.05,
+          "max_drawdown_pct": -2.83,
+          "sharpe_ratio": 0.981,
+          "sortino_ratio": 0.84,
+          "positive_months": "23/36",
+          "bootstrap_95ci_return_pct": [
+            -0.83,
+            21.44
+          ],
+          "avg_intraday_utilization_pct": 4.67,
+          "max_intraday_utilization_pct": 37.34,
+          "avg_eod_overnight_exposure_pct": 3.62,
+          "max_eod_overnight_exposure_pct": 28.86,
+          "avg_reserved_cash_pct": 96.38,
+          "turnover_multiple": 16.83,
+          "total_fees_inr": 25071.67
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1093616.35,
+          "equity_pnl_inr": 93616.35,
+          "realized_pnl_inr": 93616.35,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 25071.67,
+          "diff_inr": -0.0
+        },
+        "trades": {
+          "n_trades": 654,
+          "win_rate_pct": 53.82,
+          "profit_factor": 1.396,
+          "trade_expectancy_pct": 1.249,
+          "avg_win_pct": 7.691,
+          "avg_loss_pct": -6.261,
+          "date_clustered_expectancy_pct": 1.094,
+          "date_clustered_median_pct": 0.433,
+          "unique_entry_dates": 265,
+          "max_consecutive_losses": 25,
+          "avg_days_held": 4.3
+        },
+        "exit_reasons": {
+          "TIME_5D": 426,
+          "SL": 111,
+          "TP": 45,
+          "DAY1_SL": 34,
+          "GAP_SL": 22,
+          "GAP_TP": 12,
+          "DAY1_TP": 4
+        },
+        "rejected_signals": {
+          "DUPLICATE_TICKER": 230,
+          "MAX_POSITIONS": 223,
+          "GAP_FILTER": 56
+        }
+      },
+      "N2_tech_plus_sector_news": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1082547.74,
+          "net_return_pct": 8.25,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 0.77,
+          "excess_return_pct": -11.16,
+          "max_drawdown_pct": -2.58,
+          "sharpe_ratio": 0.934,
+          "sortino_ratio": 0.867,
+          "positive_months": "22/36",
+          "bootstrap_95ci_return_pct": [
+            -1.04,
+            19.13
+          ],
+          "avg_intraday_utilization_pct": 3.97,
+          "max_intraday_utilization_pct": 36.92,
+          "avg_eod_overnight_exposure_pct": 3.11,
+          "max_eod_overnight_exposure_pct": 26.3,
+          "avg_reserved_cash_pct": 96.89,
+          "turnover_multiple": 14.05,
+          "total_fees_inr": 20919.11
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1082547.74,
+          "equity_pnl_inr": 82547.74,
+          "realized_pnl_inr": 82547.74,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 20919.11,
+          "diff_inr": -0.0
+        },
+        "trades": {
+          "n_trades": 567,
+          "win_rate_pct": 55.03,
+          "profit_factor": 1.419,
+          "trade_expectancy_pct": 1.273,
+          "avg_win_pct": 7.55,
+          "avg_loss_pct": -6.406,
+          "date_clustered_expectancy_pct": 0.97,
+          "date_clustered_median_pct": 0.201,
+          "unique_entry_dates": 237,
+          "max_consecutive_losses": 26,
+          "avg_days_held": 4.37
+        },
+        "exit_reasons": {
+          "TIME_5D": 384,
+          "SL": 86,
+          "TP": 38,
+          "DAY1_SL": 29,
+          "GAP_SL": 20,
+          "GAP_TP": 7,
+          "DAY1_TP": 3
+        },
+        "rejected_signals": {
+          "MAX_POSITIONS": 196,
+          "DUPLICATE_TICKER": 195,
+          "GAP_FILTER": 56
+        }
+      },
+      "N3_tech_plus_macro": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1105496.37,
+          "net_return_pct": 10.55,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 1.07,
+          "excess_return_pct": -8.87,
+          "max_drawdown_pct": -2.98,
+          "sharpe_ratio": 0.972,
+          "sortino_ratio": 0.874,
+          "positive_months": "25/36",
+          "bootstrap_95ci_return_pct": [
+            -0.45,
+            23.65
+          ],
+          "avg_intraday_utilization_pct": 5.52,
+          "max_intraday_utilization_pct": 39.51,
+          "avg_eod_overnight_exposure_pct": 4.31,
+          "max_eod_overnight_exposure_pct": 27.64,
+          "avg_reserved_cash_pct": 95.69,
+          "turnover_multiple": 19.64,
+          "total_fees_inr": 29261.84
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1105496.37,
+          "equity_pnl_inr": 105496.37,
+          "realized_pnl_inr": 105496.37,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 29261.84,
+          "diff_inr": 0.0
+        },
+        "trades": {
+          "n_trades": 746,
+          "win_rate_pct": 54.16,
+          "profit_factor": 1.404,
+          "trade_expectancy_pct": 1.107,
+          "avg_win_pct": 7.172,
+          "avg_loss_pct": -6.059,
+          "date_clustered_expectancy_pct": 1.059,
+          "date_clustered_median_pct": 0.337,
+          "unique_entry_dates": 257,
+          "max_consecutive_losses": 20,
+          "avg_days_held": 4.35
+        },
+        "exit_reasons": {
+          "TIME_5D": 504,
+          "SL": 113,
+          "TP": 48,
+          "DAY1_SL": 46,
+          "GAP_SL": 18,
+          "GAP_TP": 13,
+          "DAY1_TP": 4
+        },
+        "rejected_signals": {
+          "MAX_POSITIONS": 301,
+          "DUPLICATE_TICKER": 255,
+          "GAP_FILTER": 54,
+          "ILLIQUID": 2
+        }
+      },
+      "N4_full_30_features": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1113509.8,
+          "net_return_pct": 11.35,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 1.1,
+          "excess_return_pct": -8.07,
+          "max_drawdown_pct": -2.4,
+          "sharpe_ratio": 1.048,
+          "sortino_ratio": 1.013,
+          "positive_months": "25/36",
+          "bootstrap_95ci_return_pct": [
+            1.05,
+            23.28
+          ],
+          "avg_intraday_utilization_pct": 5.69,
+          "max_intraday_utilization_pct": 38.78,
+          "avg_eod_overnight_exposure_pct": 4.46,
+          "max_eod_overnight_exposure_pct": 28.11,
+          "avg_reserved_cash_pct": 95.54,
+          "turnover_multiple": 20.03,
+          "total_fees_inr": 29834.87
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1113509.8,
+          "equity_pnl_inr": 113509.8,
+          "realized_pnl_inr": 113509.8,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 29834.87,
+          "diff_inr": 0.0
+        },
+        "trades": {
+          "n_trades": 746,
+          "win_rate_pct": 53.35,
+          "profit_factor": 1.449,
+          "trade_expectancy_pct": 1.247,
+          "avg_win_pct": 7.217,
+          "avg_loss_pct": -5.581,
+          "date_clustered_expectancy_pct": 0.297,
+          "date_clustered_median_pct": -0.49,
+          "unique_entry_dates": 258,
+          "max_consecutive_losses": 16,
+          "avg_days_held": 4.41
+        },
+        "exit_reasons": {
+          "TIME_5D": 512,
+          "SL": 113,
+          "TP": 53,
+          "DAY1_SL": 33,
+          "GAP_SL": 18,
+          "GAP_TP": 14,
+          "DAY1_TP": 3
+        },
+        "rejected_signals": {
+          "DUPLICATE_TICKER": 261,
+          "MAX_POSITIONS": 217,
+          "GAP_FILTER": 74,
+          "ILLIQUID": 2
+        }
+      },
+      "N5_tech_news_confirm_gt0": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1058176.75,
+          "net_return_pct": 5.82,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 0.19,
+          "excess_return_pct": -13.6,
+          "max_drawdown_pct": -0.9,
+          "sharpe_ratio": 1.213,
+          "sortino_ratio": 1.061,
+          "positive_months": "18/36",
+          "bootstrap_95ci_return_pct": [
+            1.13,
+            11.29
+          ],
+          "avg_intraday_utilization_pct": 1.0,
+          "max_intraday_utilization_pct": 28.01,
+          "avg_eod_overnight_exposure_pct": 0.79,
+          "max_eod_overnight_exposure_pct": 21.74,
+          "avg_reserved_cash_pct": 99.21,
+          "turnover_multiple": 3.49,
+          "total_fees_inr": 5140.51
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1058176.75,
+          "equity_pnl_inr": 58176.75,
+          "realized_pnl_inr": 58176.75,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 5140.51,
+          "diff_inr": 0.0
+        },
+        "trades": {
+          "n_trades": 146,
+          "win_rate_pct": 69.18,
+          "profit_factor": 2.763,
+          "trade_expectancy_pct": 3.466,
+          "avg_win_pct": 7.802,
+          "avg_loss_pct": -6.264,
+          "date_clustered_expectancy_pct": 2.842,
+          "date_clustered_median_pct": 2.423,
+          "unique_entry_dates": 59,
+          "max_consecutive_losses": 9,
+          "avg_days_held": 4.37
+        },
+        "exit_reasons": {
+          "TIME_5D": 105,
+          "TP": 14,
+          "SL": 11,
+          "DAY1_SL": 8,
+          "GAP_SL": 4,
+          "DAY1_TP": 4
+        },
+        "rejected_signals": {
+          "DUPLICATE_TICKER": 29,
+          "MAX_POSITIONS": 17,
+          "GAP_FILTER": 12
+        }
+      },
+      "N6_tech_adverse_news_veto": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1088903.65,
+          "net_return_pct": 8.89,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 0.73,
+          "excess_return_pct": -10.53,
+          "max_drawdown_pct": -2.54,
+          "sharpe_ratio": 1.03,
+          "sortino_ratio": 0.961,
+          "positive_months": "24/36",
+          "bootstrap_95ci_return_pct": [
+            0.47,
+            19.19
+          ],
+          "avg_intraday_utilization_pct": 3.73,
+          "max_intraday_utilization_pct": 36.92,
+          "avg_eod_overnight_exposure_pct": 2.92,
+          "max_eod_overnight_exposure_pct": 26.3,
+          "avg_reserved_cash_pct": 97.08,
+          "turnover_multiple": 13.31,
+          "total_fees_inr": 19798.11
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1088903.65,
+          "equity_pnl_inr": 88903.65,
+          "realized_pnl_inr": 88903.65,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 19798.11,
+          "diff_inr": 0.0
+        },
+        "trades": {
+          "n_trades": 538,
+          "win_rate_pct": 55.58,
+          "profit_factor": 1.482,
+          "trade_expectancy_pct": 1.452,
+          "avg_win_pct": 7.748,
+          "avg_loss_pct": -6.424,
+          "date_clustered_expectancy_pct": 1.032,
+          "date_clustered_median_pct": 0.201,
+          "unique_entry_dates": 223,
+          "max_consecutive_losses": 26,
+          "avg_days_held": 4.36
+        },
+        "exit_reasons": {
+          "TIME_5D": 362,
+          "SL": 79,
+          "TP": 38,
+          "DAY1_SL": 28,
+          "GAP_SL": 20,
+          "GAP_TP": 8,
+          "DAY1_TP": 3
+        },
+        "rejected_signals": {
+          "MAX_POSITIONS": 190,
+          "DUPLICATE_TICKER": 189,
+          "GAP_FILTER": 51
+        }
+      },
+      "N7_tech_news_rerank": {
+        "portfolio": {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1080985.66,
+          "net_return_pct": 8.1,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 0.77,
+          "excess_return_pct": -11.32,
+          "max_drawdown_pct": -2.58,
+          "sharpe_ratio": 0.912,
+          "sortino_ratio": 0.838,
+          "positive_months": "23/36",
+          "bootstrap_95ci_return_pct": [
+            -1.2,
+            19.03
+          ],
+          "avg_intraday_utilization_pct": 3.97,
+          "max_intraday_utilization_pct": 36.92,
+          "avg_eod_overnight_exposure_pct": 3.11,
+          "max_eod_overnight_exposure_pct": 26.3,
+          "avg_reserved_cash_pct": 96.89,
+          "turnover_multiple": 14.1,
+          "total_fees_inr": 20999.68
+        },
+        "reconciliation": {
+          "ok": true,
+          "initial_capital": 1000000.0,
+          "final_equity": 1080985.66,
+          "equity_pnl_inr": 80985.66,
+          "realized_pnl_inr": 80985.66,
+          "unrealized_pnl_inr": 0.0,
+          "total_fees_inr": 20999.68,
+          "diff_inr": 0.0
+        },
+        "trades": {
+          "n_trades": 569,
+          "win_rate_pct": 54.83,
+          "profit_factor": 1.405,
+          "trade_expectancy_pct": 1.27,
+          "avg_win_pct": 7.61,
+          "avg_loss_pct": -6.427,
+          "date_clustered_expectancy_pct": 1.03,
+          "date_clustered_median_pct": 0.293,
+          "unique_entry_dates": 236,
+          "max_consecutive_losses": 26,
+          "avg_days_held": 4.36
+        },
+        "exit_reasons": {
+          "TIME_5D": 383,
+          "SL": 86,
+          "TP": 39,
+          "DAY1_SL": 29,
+          "GAP_SL": 22,
+          "GAP_TP": 7,
+          "DAY1_TP": 3
+        },
+        "rejected_signals": {
+          "DUPLICATE_TICKER": 197,
+          "MAX_POSITIONS": 196,
+          "GAP_FILTER": 56
+        }
+      }
+    }
+  },
+  "phase_1_9e": {
+    "benchmarks": {
+      "cash_0_pct": 0.0,
+      "cash_liquid_6_5_ann_pct": 19.89,
+      "nifty_50_bh_pct": 19.42,
+      "nifty_500_ew_bh_pct": 54.04,
+      "exposure_matched_nifty_pct": 0.77
+    },
+    "v09_tech_best": {
+      "calendar_start": "2024-01-01",
+      "calendar_end": "2026-12-09",
+      "calendar_days": 726,
+      "initial_capital": 1000000.0,
+      "final_equity": 1080985.66,
+      "net_return_pct": 8.1,
+      "benchmark_return_pct": 19.42,
+      "exposure_matched_bench_pct": 0.77,
+      "excess_return_pct": -11.32,
+      "max_drawdown_pct": -2.58,
+      "sharpe_ratio": 0.912,
+      "sortino_ratio": 0.838,
+      "positive_months": "23/36",
+      "bootstrap_95ci_return_pct": [
+        -1.2,
+        19.03
+      ],
+      "avg_intraday_utilization_pct": 3.97,
+      "max_intraday_utilization_pct": 36.92,
+      "avg_eod_overnight_exposure_pct": 3.11,
+      "max_eod_overnight_exposure_pct": 26.3,
+      "avg_reserved_cash_pct": 96.89,
+      "turnover_multiple": 14.1,
+      "total_fees_inr": 20999.68
+    },
+    "matched_random_5seeds": {
+      "runs": [
+        {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 983961.85,
+          "net_return_pct": -1.6,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 1.61,
+          "excess_return_pct": -21.02,
+          "max_drawdown_pct": -5.73,
+          "sharpe_ratio": -0.169,
+          "sortino_ratio": -0.136,
+          "positive_months": "18/36",
+          "bootstrap_95ci_return_pct": [
+            -10.64,
+            9.13
+          ],
+          "avg_intraday_utilization_pct": 8.32,
+          "max_intraday_utilization_pct": 55.26,
+          "avg_eod_overnight_exposure_pct": 6.39,
+          "max_eod_overnight_exposure_pct": 44.31,
+          "avg_reserved_cash_pct": 93.61,
+          "turnover_multiple": 28.87,
+          "total_fees_inr": 43261.7
+        },
+        {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 989177.85,
+          "net_return_pct": -1.08,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 1.6,
+          "excess_return_pct": -20.5,
+          "max_drawdown_pct": -4.03,
+          "sharpe_ratio": -0.111,
+          "sortino_ratio": -0.094,
+          "positive_months": "18/36",
+          "bootstrap_95ci_return_pct": [
+            -10.23,
+            9.43
+          ],
+          "avg_intraday_utilization_pct": 8.25,
+          "max_intraday_utilization_pct": 56.93,
+          "avg_eod_overnight_exposure_pct": 6.33,
+          "max_eod_overnight_exposure_pct": 40.48,
+          "avg_reserved_cash_pct": 93.67,
+          "turnover_multiple": 28.43,
+          "total_fees_inr": 42594.9
+        },
+        {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 987665.57,
+          "net_return_pct": -1.23,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 1.63,
+          "excess_return_pct": -20.65,
+          "max_drawdown_pct": -5.35,
+          "sharpe_ratio": -0.133,
+          "sortino_ratio": -0.11,
+          "positive_months": "19/36",
+          "bootstrap_95ci_return_pct": [
+            -10.0,
+            9.14
+          ],
+          "avg_intraday_utilization_pct": 8.42,
+          "max_intraday_utilization_pct": 60.06,
+          "avg_eod_overnight_exposure_pct": 6.49,
+          "max_eod_overnight_exposure_pct": 43.04,
+          "avg_reserved_cash_pct": 93.51,
+          "turnover_multiple": 28.98,
+          "total_fees_inr": 43421.54
+        },
+        {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 984567.55,
+          "net_return_pct": -1.54,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 1.62,
+          "excess_return_pct": -20.96,
+          "max_drawdown_pct": -5.32,
+          "sharpe_ratio": -0.17,
+          "sortino_ratio": -0.137,
+          "positive_months": "19/36",
+          "bootstrap_95ci_return_pct": [
+            -9.74,
+            8.3
+          ],
+          "avg_intraday_utilization_pct": 8.36,
+          "max_intraday_utilization_pct": 57.5,
+          "avg_eod_overnight_exposure_pct": 6.45,
+          "max_eod_overnight_exposure_pct": 45.15,
+          "avg_reserved_cash_pct": 93.55,
+          "turnover_multiple": 28.43,
+          "total_fees_inr": 42603.26
+        },
+        {
+          "calendar_start": "2024-01-01",
+          "calendar_end": "2026-12-09",
+          "calendar_days": 726,
+          "initial_capital": 1000000.0,
+          "final_equity": 1038306.27,
+          "net_return_pct": 3.83,
+          "benchmark_return_pct": 19.42,
+          "exposure_matched_bench_pct": 1.59,
+          "excess_return_pct": -15.59,
+          "max_drawdown_pct": -2.94,
+          "sharpe_ratio": 0.472,
+          "sortino_ratio": 0.396,
+          "positive_months": "20/36",
+          "bootstrap_95ci_return_pct": [
+            -5.36,
+            15.74
+          ],
+          "avg_intraday_utilization_pct": 8.21,
+          "max_intraday_utilization_pct": 57.89,
+          "avg_eod_overnight_exposure_pct": 6.34,
+          "max_eod_overnight_exposure_pct": 43.7,
+          "avg_reserved_cash_pct": 93.66,
+          "turnover_multiple": 28.51,
+          "total_fees_inr": 42644.88
+        }
+      ],
+      "mean_return_pct": -0.32,
+      "mean_sharpe": -0.022
+    },
+    "matched_momentum": {
+      "calendar_start": "2024-01-01",
+      "calendar_end": "2026-12-09",
+      "calendar_days": 726,
+      "initial_capital": 1000000.0,
+      "final_equity": 986483.47,
+      "net_return_pct": -1.35,
+      "benchmark_return_pct": 19.42,
+      "exposure_matched_bench_pct": 1.0,
+      "excess_return_pct": -20.77,
+      "max_drawdown_pct": -3.41,
+      "sharpe_ratio": -0.195,
+      "sortino_ratio": -0.156,
+      "positive_months": "16/36",
+      "bootstrap_95ci_return_pct": [
+        -8.25,
+        5.63
+      ],
+      "avg_intraday_utilization_pct": 5.15,
+      "max_intraday_utilization_pct": 62.88,
+      "avg_eod_overnight_exposure_pct": 3.88,
+      "max_eod_overnight_exposure_pct": 50.54,
+      "avg_reserved_cash_pct": 96.12,
+      "turnover_multiple": 18.66,
+      "total_fees_inr": 27967.05
+    },
+    "matched_mean_reversion": {
+      "calendar_start": "2024-01-01",
+      "calendar_end": "2026-12-09",
+      "calendar_days": 726,
+      "initial_capital": 1000000.0,
+      "final_equity": 1007705.64,
+      "net_return_pct": 0.77,
+      "benchmark_return_pct": 19.42,
+      "exposure_matched_bench_pct": 0.78,
+      "excess_return_pct": -18.65,
+      "max_drawdown_pct": -3.12,
+      "sharpe_ratio": 0.114,
+      "sortino_ratio": 0.096,
+      "positive_months": "14/36",
+      "bootstrap_95ci_return_pct": [
+        -6.98,
+        8.85
+      ],
+      "avg_intraday_utilization_pct": 4.0,
+      "max_intraday_utilization_pct": 36.02,
+      "avg_eod_overnight_exposure_pct": 3.13,
+      "max_eod_overnight_exposure_pct": 25.73,
+      "avg_reserved_cash_pct": 96.87,
+      "turnover_multiple": 13.43,
+      "total_fees_inr": 20110.59
+    },
+    "paired_block_bootstrap_95ci": {
+      "tech_best_minus_nifty50_pct": [
+        -81.17,
+        30.54
+      ],
+      "tech_best_minus_matched_random0_pct": [
+        2.27,
+        17.66
+      ]
+    },
+    "cost_stress": {
+      "V0.9-Tech": {
+        "E0_current": {
+          "cost_0.15": {
+            "net_return_pct": 23.33,
+            "sharpe_ratio": 0.847,
+            "profit_factor": 1.323,
+            "total_fees_inr": 76841.95
+          },
+          "cost_0.30": {
+            "net_return_pct": 15.18,
+            "sharpe_ratio": 0.599,
+            "profit_factor": 1.204,
+            "total_fees_inr": 148455.84
+          },
+          "cost_0.45": {
+            "net_return_pct": 7.55,
+            "sharpe_ratio": 0.336,
+            "profit_factor": 1.099,
+            "total_fees_inr": 215183.56
+          },
+          "cost_0.60": {
+            "net_return_pct": 0.42,
+            "sharpe_ratio": 0.058,
+            "profit_factor": 1.005,
+            "total_fees_inr": 277345.17
+          }
+        },
+        "E5_atr_1_5_risk": {
+          "cost_0.15": {
+            "net_return_pct": 9.18,
+            "sharpe_ratio": 1.029,
+            "profit_factor": 1.469,
+            "total_fees_inr": 10551.85
+          },
+          "cost_0.30": {
+            "net_return_pct": 8.1,
+            "sharpe_ratio": 0.912,
+            "profit_factor": 1.405,
+            "total_fees_inr": 20999.68
+          },
+          "cost_0.45": {
+            "net_return_pct": 7.02,
+            "sharpe_ratio": 0.796,
+            "profit_factor": 1.345,
+            "total_fees_inr": 31344.49
+          },
+          "cost_0.60": {
+            "net_return_pct": 5.96,
+            "sharpe_ratio": 0.679,
+            "profit_factor": 1.287,
+            "total_fees_inr": 41587.25
+          }
+        }
+      },
+      "V0.9-Full": {
+        "E0_current": {
+          "cost_0.15": {
+            "net_return_pct": 18.87,
+            "sharpe_ratio": 0.709,
+            "profit_factor": 1.205,
+            "total_fees_inr": 95603.77
+          },
+          "cost_0.30": {
+            "net_return_pct": 8.93,
+            "sharpe_ratio": 0.38,
+            "profit_factor": 1.095,
+            "total_fees_inr": 183018.4
+          },
+          "cost_0.45": {
+            "net_return_pct": 0.06,
+            "sharpe_ratio": 0.044,
+            "profit_factor": 1.001,
+            "total_fees_inr": 263180.29
+          },
+          "cost_0.60": {
+            "net_return_pct": -8.38,
+            "sharpe_ratio": -0.319,
+            "profit_factor": 0.914,
+            "total_fees_inr": 335406.69
+          }
+        },
+        "E5_atr_1_5_risk": {
+          "cost_0.15": {
+            "net_return_pct": 12.93,
+            "sharpe_ratio": 1.186,
+            "profit_factor": 1.522,
+            "total_fees_inr": 15022.56
+          },
+          "cost_0.30": {
+            "net_return_pct": 11.35,
+            "sharpe_ratio": 1.048,
+            "profit_factor": 1.449,
+            "total_fees_inr": 29834.87
+          },
+          "cost_0.45": {
+            "net_return_pct": 9.79,
+            "sharpe_ratio": 0.911,
+            "profit_factor": 1.379,
+            "total_fees_inr": 44439.78
+          },
+          "cost_0.60": {
+            "net_return_pct": 8.25,
+            "sharpe_ratio": 0.774,
+            "profit_factor": 1.313,
+            "total_fees_inr": 58840.12
+          }
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 1558.41
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dynamic Market Intelligence & Predictor</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: #94a3b8; margin-bottom: 14px; font-size: 13px; }
+    .refresh-btn { background: #10b981; color: #052e16; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .refresh-btn:hover { background: #34d399; }
+    .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
+    .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; background: #1e293b; padding: 12px 16px; border-radius: 10px; }
+    select, input, button { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; padding: 7px 12px; border-radius: 6px; font-size: 13px; }
+    .run-btn { background: #3b82f6; border: none; font-weight: 600; cursor: pointer; }
+    .run-btn:hover { background: #2563eb; }
+    .kpi-grid { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .kpi { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 18px; min-width: 170px; }
+    .kpi-lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; }
+    .kpi-val { font-size: 19px; font-weight: 700; margin-top: 4px; }
+    .strip { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px; scroll-snap-type: x proximity; }
+    .card { min-width: 430px; max-width: 430px; background: #1e293b; border-radius: 10px; padding: 14px; border: 1px solid #334155; flex-shrink: 0; scroll-snap-align: start; }
+    .card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .HIT { background: #14532d; color: #4ade80; }
+    .MISS { background: #7f1d1d; color: #f87171; }
+    .NEUTRAL, .PENDING { background: #334155; color: #cbd5e1; }
+    .meta { font-size: 12px; color: #94a3b8; margin-bottom: 8px; line-height: 1.5; }
+    .news-box { font-size: 11px; color: #cbd5e1; max-height: 80px; overflow-y: auto; border-top: 1px solid #334155; padding-top: 6px; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; background: #1e293b; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
+    th { background: #0f172a; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>Dynamic Market Predictor (Any Date &bull; Live FinBERT Refresh)</h1>
+      <div class="sub" id="status-line">Loading metadata...</div>
+    </div>
+    <div style="text-align:right;">
+      <button id="live-btn" class="refresh-btn" onclick="liveRefresh()">&#x21bb; Live Refresh (News + 15m)</button>
+      <div id="live-meta" style="font-size:11px; color:#94a3b8; margin-top:4px;">FinBERT pre-loaded in server RAM</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label>Date: <input id="date-in" type="date" value="2026-12-09" /></label>
+    <label>Horizon:
+      <select id="horizon-in">
+        <option value="1D">1 Day (Next Session / 15m if recent)</option>
+        <option value="5D" selected>5 Days (1 Week Swing)</option>
+        <option value="1M">1 Month (20 Trading Days - Max)</option>
+      </select>
+    </label>
+    <label>Universe:
+      <select id="univ-in">
+        <option value="portfolio" selected>Your Portfolio (13)</option>
+        <option value="nifty50">Nifty 50</option>
+        <option value="nifty500">Top 50 Nifty 500 Movers</option>
+      </select>
+    </label>
+    <label>Min Prob:
+      <select id="prob-in">
+        <option value="0.40">40%</option>
+        <option value="0.45" selected>45%</option>
+        <option value="0.50">50%</option>
+        <option value="0.55">55% (High Conviction)</option>
+      </select>
+    </label>
+    <button class="run-btn" onclick="runQuery()">Run Historical / Date Query</button>
+    <input id="search" type="text" placeholder="Filter ticker..." oninput="renderAll()" />
+  </div>
+
+  <div class="kpi-grid" id="kpis"></div>
+  <div class="strip" id="strip"></div>
+
+  <h2 style="font-size:17px; margin-top:20px;">Full Comparison Table</h2>
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th>Ticker</th><th>Base Cls</th><th>End Cls</th><th>Actual %</th>
+        <th>P(Rise)</th><th>P(Fall)</th><th>News 7d</th><th>Predicted</th><th>1-Qty PnL</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    let LAST_DATA = null;
+
+    async function init() {
+      const meta = await (await fetch('/api/meta')).json();
+      const dtIn = document.getElementById('date-in');
+      dtIn.min = meta.min_date;
+      dtIn.max = meta.max_date;
+      dtIn.value = meta.max_date;
+      document.getElementById('status-line').innerHTML =
+        `Available history: <strong>${meta.min_date}</strong> to <strong>${meta.max_date}</strong> &bull; Max forecast horizon: <strong>${meta.max_horizon}</strong>`;
+      runQuery();
+    }
+
+    async function runQuery() {
+      const d = document.getElementById('date-in').value;
+      const h = document.getElementById('horizon-in').value;
+      const u = document.getElementById('univ-in').value;
+      const p = document.getElementById('prob-in').value;
+      document.getElementById('strip').innerHTML = '<div style="padding:20px;">Running model inference...</div>';
+      const resp = await fetch(`/api/predict?date=${d}&horizon=${h}&universe=${u}&min_prob=${p}`);
+      LAST_DATA = await resp.json();
+      renderAll();
+    }
+
+    async function liveRefresh() {
+      const btn = document.getElementById('live-btn');
+      const metaLbl = document.getElementById('live-meta');
+      const u = document.getElementById('univ-in').value;
+      const p = document.getElementById('prob-in').value;
+      btn.disabled = true;
+      btn.textContent = 'Refreshing news + 15m...';
+      metaLbl.textContent = 'Pulling RSS + FinBERT + Yahoo 15m...';
+      try {
+        const resp = await fetch(`/api/live_refresh?universe=${u}&min_prob=${p}`);
+        LAST_DATA = await resp.json();
+        const lr = LAST_DATA.live_refresh;
+        metaLbl.textContent = `Updated ${lr.refreshed_at} (${lr.elapsed_sec}s, +${lr.new_headlines_scored} new headlines)`;
+        renderAll();
+      } catch (e) {
+        metaLbl.textContent = 'Refresh error: ' + e;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '&#x21bb; Live Refresh (News + 15m)';
+      }
+    }
+
+    function renderAll() {
+      if (!LAST_DATA || LAST_DATA.error) {
+        document.getElementById('strip').innerHTML = `<div style="padding:20px;color:#f87171;">${LAST_DATA?.error || 'Error'}</div>`;
+        return;
+      }
+      const s = LAST_DATA.summary;
+      const isFuture = LAST_DATA.is_future_outlook;
+      const horizonTxt = isFuture ? `Forward Outlook (${LAST_DATA.horizon})` : `${LAST_DATA.as_of_date} → ${LAST_DATA.target_end_date} (${LAST_DATA.horizon})`;
+      const pnlColor = s.total_pnl >= 0 ? '#4ade80' : '#f87171';
+
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-lbl">Window</div><div class="kpi-val" style="font-size:15px;">${horizonTxt}</div></div>
+        <div class="kpi"><div class="kpi-lbl">Accuracy</div><div class="kpi-val">${isFuture ? 'Forward' : `${s.hits}/${s.calls} (${s.hit_rate}%)`}</div></div>
+        <div class="kpi"><div class="kpi-lbl">Buys / Shorts</div><div class="kpi-val">${s.buys} / ${s.shorts}</div></div>
+        <div class="kpi"><div class="kpi-lbl">1-Qty Sim PnL</div><div class="kpi-val" style="color:${pnlColor};">${isFuture ? 'Pending' : `₹${s.total_pnl >= 0 ? '+' : ''}${s.total_pnl}`}</div></div>
+      `;
+
+      const q = document.getElementById('search').value.trim().toUpperCase();
+      const filtered = LAST_DATA.records.filter(r => !q || r.ticker.includes(q));
+      const strip = document.getElementById('strip');
+      strip.innerHTML = '';
+
+      filtered.forEach((d, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const actTxt = d.actual_pct === null ? 'Pending' : `${d.actual_pct >= 0 ? '+' : ''}${d.actual_pct}%`;
+        const newsHtml = d.news.length
+          ? d.news.map(n => `<div>[${n.time}] (${n.type}, pol=${n.pol}) ${n.headline}</div>`).join('')
+          : '<div>No linked news on this date.</div>';
+
+        card.innerHTML = `
+          <div class="card-hdr">
+            <strong style="font-size:16px;">${d.ticker} ${d.in_portfolio ? '★' : ''}</strong>
+            <span class="badge ${d.status}">${d.pred_dir} &bull; ${d.status}</span>
+          </div>
+          <div class="meta">
+            Base: ₹${d.base_close} &rarr; End: ₹${d.end_close} (<strong>${actTxt}</strong>) | FnO=${d.is_fno ? 'Yes' : 'No'}<br/>
+            P(Rise)=${d.p_rise}% | P(Fall)=${d.p_fall}% | News7d=${d.news_7d}
+          </div>
+          <div id="plot-${idx}" style="height:200px;"></div>
+          <div class="news-box">${newsHtml}</div>
+        `;
+        strip.appendChild(card);
+
+        const lineColor = (d.actual_pct ?? 0) >= 0 ? '#4ade80' : '#f87171';
+        const t0 = d.times[0], t1 = d.times[d.times.length - 1];
+        const shapes = [];
+        if (d.pred_dir === 'BULLISH') {
+          shapes.push({ type: 'rect', xref: 'x', yref: 'y', x0: t0, x1: t1, y0: d.base_close, y1: d.base_close * 1.02, fillcolor: 'rgba(74,222,128,0.14)', line: { width: 0 } });
+        } else if (d.pred_dir === 'BEARISH') {
+          shapes.push({ type: 'rect', xref: 'x', yref: 'y', x0: t0, x1: t1, y0: d.base_close * 0.98, y1: d.base_close, fillcolor: 'rgba(248,113,113,0.14)', line: { width: 0 } });
+        }
+
+        Plotly.newPlot(`plot-${idx}`, [
+          { x: d.times, y: d.closes, type: 'scatter', mode: 'lines+markers', line: { color: lineColor, width: 2 }, marker: { size: 4 } },
+          { x: [t0, t1], y: [d.base_close, d.base_close], type: 'scatter', mode: 'lines', line: { color: '#94a3b8', width: 1.2, dash: 'dot' } }
+        ], {
+          margin: { t: 8, r: 8, b: 28, l: 48 }, paper_bgcolor: '#1e293b', plot_bgcolor: '#0f172a',
+          font: { color: '#cbd5e1', size: 10 }, showlegend: false, shapes,
+          xaxis: { gridcolor: '#1e293b' }, yaxis: { gridcolor: '#334155' }
+        }, { displayModeBar: false, responsive: true });
+      });
+
+      document.querySelector('#tbl tbody').innerHTML = filtered.map(d => `
+        <tr>
+          <td><strong>${d.ticker}</strong></td>
+          <td>₹${d.base_close}</td>
+          <td>₹${d.end_close}</td>
+          <td>${d.actual_pct === null ? '-' : (d.actual_pct >= 0 ? '+' : '') + d.actual_pct + '%'}</td>
+          <td>${d.p_rise}%</td>
+          <td>${d.p_fall}%</td>
+          <td>${d.news_7d}</td>
+          <td>${d.pred_dir}</td>
+          <td>${d.pred_dir === 'NEUTRAL' || d.actual_pct === null ? '-' : '₹' + (d.trade_pnl >= 0 ? '+' : '') + d.trade_pnl}</td>
+          <td><span class="badge ${d.status}">${d.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    init();
+  </script>
+</body>
+</html>

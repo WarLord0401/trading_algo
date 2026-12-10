@@ -1,0 +1,101 @@
+{
+  "status": "FROZEN_RESEARCH_CANDIDATE_NOT_V1",
+  "is_approved_v1": false,
+  "freeze_ts_utc": "2026-12-10T10:27:58Z",
+  "train_cutoff_date": "2026-12-03",
+  "train_rows": 534208,
+  "hgb_params": {
+    "max_iter": 400,
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 300,
+    "l2_regularization": 10.0
+  },
+  "models": {
+    "V0.9-Full": {
+      "artifact_path": "baselines\\v0_9\\v0_9_full.joblib",
+      "sha256": "e5cf744b0f07557a63ba50d1ec865a1231299b3b55df7ed19667cbbe1ae40350",
+      "feature_cols": [
+        "ret_1d",
+        "ret_5d",
+        "abnormal_return_1d",
+        "vol_20d",
+        "rvol_20d",
+        "rsi_14",
+        "dist_sma20_pct",
+        "dist_sma50_pct",
+        "dist_sma200_pct",
+        "dist_high_20d_pct",
+        "dist_high_252d_pct",
+        "upper_wick_pct",
+        "lower_wick_pct",
+        "body_pct",
+        "sma20_vs_sma50_pct",
+        "atr_14_pct",
+        "sector_rel_ret_5d",
+        "news_x_sma20",
+        "news_x_sma50",
+        "div_adj_flag",
+        "nifty_ret_1d",
+        "india_vix",
+        "brent_ret_1d",
+        "usdinr_ret_1d",
+        "gold_ret_1d",
+        "news_score_1d",
+        "news_score_3d",
+        "news_score_7d",
+        "news_count_3d",
+        "is_fno"
+      ],
+      "n_features": 30,
+      "classes": [
+        0,
+        1,
+        2
+      ],
+      "class_mapping": {
+        "0": "Fall (fwd_ar_5d < -1.5%)",
+        "1": "Neutral (-1.5% <= fwd_ar_5d <= +1.5%)",
+        "2": "Rise (fwd_ar_5d > +1.5%)"
+      },
+      "config_sha256": "489f8148513eb5d276146758588f3718bbaa681552e51edb3df2e86985a728a2"
+    },
+    "V0.9-Tech": {
+      "artifact_path": "baselines\\v0_9\\v0_9_tech.joblib",
+      "sha256": "0ac483122596a30369fc9e55c418c5073d1545ef78745316b403c2fbda9703f8",
+      "feature_cols": [
+        "ret_1d",
+        "ret_5d",
+        "abnormal_return_1d",
+        "vol_20d",
+        "rvol_20d",
+        "rsi_14",
+        "dist_sma20_pct",
+        "dist_sma50_pct",
+        "dist_sma200_pct",
+        "dist_high_20d_pct",
+        "dist_high_252d_pct",
+        "upper_wick_pct",
+        "lower_wick_pct",
+        "body_pct",
+        "sma20_vs_sma50_pct",
+        "atr_14_pct",
+        "sector_rel_ret_5d",
+        "div_adj_flag",
+        "is_fno"
+      ],
+      "n_features": 19,
+      "classes": [
+        0,
+        1,
+        2
+      ],
+      "class_mapping": {
+        "0": "Fall (fwd_ar_5d < -1.5%)",
+        "1": "Neutral (-1.5% <= fwd_ar_5d <= +1.5%)",
+        "2": "Rise (fwd_ar_5d > +1.5%)"
+      },
+      "config_sha256": "4a7fd63850e42559a1c7c2f55ff5e6bc4a062fb7aa9350cf55b29066899de322"
+    }
+  }
+}
