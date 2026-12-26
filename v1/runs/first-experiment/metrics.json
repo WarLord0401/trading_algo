@@ -1,0 +1,1426 @@
+{
+  "source": {
+    "input_fingerprint_sha256": "900d24df7abf756f1da89bee9e8b818467a975df4c8feedffeb1dc90ce3d4529",
+    "first_session": "2021-12-10",
+    "last_session": "2026-12-10",
+    "sessions": 1235,
+    "source_rows": 559752,
+    "tickers_by_cohort": {
+      "equity": 499,
+      "etf": 4
+    },
+    "last_price_by_cohort": {
+      "equity": "2026-12-09",
+      "etf": "2026-12-10"
+    },
+    "complete_feature_rows": 491624
+  },
+  "development_years": [
+    2024,
+    2025
+  ],
+  "evaluation_year": 2026,
+  "selected_model": "hgb",
+  "selection_metric": "pooled development-year equity Brier score",
+  "development": {
+    "equity": {
+      "rows": 185172,
+      "sessions": 485,
+      "observed_up_rate": 0.49861210118160415,
+      "flat_rows": 148,
+      "models": {
+        "historical_rate": {
+          "brier": 0.25138633652799436,
+          "log_loss": 0.6959815192425587,
+          "roc_auc": 0.5263269138294755,
+          "accuracy_at_0_5": 0.5262026656297928,
+          "mean_probability": 0.5402776422511916,
+          "reliability": [
+            {
+              "bin": 4,
+              "rows": 84311,
+              "mean_probability": 0.49087780327140856,
+              "observed_up_rate": 0.4697014624426231
+            },
+            {
+              "bin": 5,
+              "rows": 100861,
+              "mean_probability": 0.5815715995213404,
+              "observed_up_rate": 0.5227788738957575
+            }
+          ]
+        },
+        "logistic": {
+          "brier": 0.25140122177301316,
+          "log_loss": 0.6960176682101614,
+          "roc_auc": 0.5349939782973964,
+          "accuracy_at_0_5": 0.5196465988378373,
+          "mean_probability": 0.5428442585561656,
+          "reliability": [
+            {
+              "bin": 2,
+              "rows": 5,
+              "mean_probability": 0.2826904077073304,
+              "observed_up_rate": 0.4
+            },
+            {
+              "bin": 3,
+              "rows": 446,
+              "mean_probability": 0.3807131009316935,
+              "observed_up_rate": 0.4080717488789238
+            },
+            {
+              "bin": 4,
+              "rows": 45940,
+              "mean_probability": 0.47594167889931,
+              "observed_up_rate": 0.4585111014366565
+            },
+            {
+              "bin": 5,
+              "rows": 137942,
+              "mean_probability": 0.5651524939722639,
+              "observed_up_rate": 0.5119253019384958
+            },
+            {
+              "bin": 6,
+              "rows": 787,
+              "mean_probability": 0.6179012641295417,
+              "observed_up_rate": 0.5590851334180432
+            },
+            {
+              "bin": 7,
+              "rows": 43,
+              "mean_probability": 0.737819473942153,
+              "observed_up_rate": 0.4418604651162791
+            },
+            {
+              "bin": 8,
+              "rows": 9,
+              "mean_probability": 0.8116628780489391,
+              "observed_up_rate": 0.6666666666666666
+            }
+          ]
+        },
+        "hgb": {
+          "brier": 0.25128032384073284,
+          "log_loss": 0.6958212819104344,
+          "roc_auc": 0.5382771592072733,
+          "accuracy_at_0_5": 0.5247553625818159,
+          "mean_probability": 0.5415063213464347,
+          "reliability": [
+            {
+              "bin": 2,
+              "rows": 31,
+              "mean_probability": 0.28411764903024134,
+              "observed_up_rate": 0.22580645161290322
+            },
+            {
+              "bin": 3,
+              "rows": 1911,
+              "mean_probability": 0.37652636744166623,
+              "observed_up_rate": 0.43432757718472004
+            },
+            {
+              "bin": 4,
+              "rows": 51445,
+              "mean_probability": 0.46947996790597385,
+              "observed_up_rate": 0.4555544756536107
+            },
+            {
+              "bin": 5,
+              "rows": 119750,
+              "mean_probability": 0.5664104728970292,
+              "observed_up_rate": 0.5089770354906055
+            },
+            {
+              "bin": 6,
+              "rows": 11408,
+              "mean_probability": 0.6222968970231115,
+              "observed_up_rate": 0.5905504908835905
+            },
+            {
+              "bin": 7,
+              "rows": 561,
+              "mean_probability": 0.7306009812005001,
+              "observed_up_rate": 0.5882352941176471
+            },
+            {
+              "bin": 8,
+              "rows": 66,
+              "mean_probability": 0.8239056216038962,
+              "observed_up_rate": 0.5909090909090909
+            }
+          ]
+        }
+      }
+    },
+    "etf": {
+      "rows": 488,
+      "sessions": 244,
+      "observed_up_rate": 0.6270491803278688,
+      "flat_rows": 1,
+      "models": {
+        "historical_rate": {
+          "brier": 0.23698891971334768,
+          "log_loss": 0.6673999581379875,
+          "roc_auc": 0.4971270559505854,
+          "accuracy_at_0_5": 0.6270491803278688,
+          "mean_probability": 0.6488758138127823,
+          "reliability": [
+            {
+              "bin": 5,
+              "rows": 168,
+              "mean_probability": 0.5815715995213404,
+              "observed_up_rate": 0.6309523809523809
+            },
+            {
+              "bin": 6,
+              "rows": 320,
+              "mean_probability": 0.6842105263157895,
+              "observed_up_rate": 0.625
+            }
+          ]
+        },
+        "logistic": {
+          "brier": 0.24510261667966118,
+          "log_loss": 0.6832868225935503,
+          "roc_auc": 0.475867269984917,
+          "accuracy_at_0_5": 0.5512295081967213,
+          "mean_probability": 0.5377556067913093,
+          "reliability": [
+            {
+              "bin": 4,
+              "rows": 107,
+              "mean_probability": 0.48146589360091907,
+              "observed_up_rate": 0.6728971962616822
+            },
+            {
+              "bin": 5,
+              "rows": 381,
+              "mean_probability": 0.5535640039340172,
+              "observed_up_rate": 0.6141732283464567
+            }
+          ]
+        },
+        "hgb": {
+          "brier": 0.24938999371060325,
+          "log_loss": 0.6919677013515994,
+          "roc_auc": 0.47604682898800543,
+          "accuracy_at_0_5": 0.5163934426229508,
+          "mean_probability": 0.5263806357452251,
+          "reliability": [
+            {
+              "bin": 3,
+              "rows": 7,
+              "mean_probability": 0.385672773782332,
+              "observed_up_rate": 0.7142857142857143
+            },
+            {
+              "bin": 4,
+              "rows": 159,
+              "mean_probability": 0.4709935950430756,
+              "observed_up_rate": 0.660377358490566
+            },
+            {
+              "bin": 5,
+              "rows": 305,
+              "mean_probability": 0.5541319850723314,
+              "observed_up_rate": 0.6163934426229508
+            },
+            {
+              "bin": 6,
+              "rows": 17,
+              "mean_probability": 0.6044590451931426,
+              "observed_up_rate": 0.47058823529411764
+            }
+          ]
+        }
+      }
+    },
+    "GOLDIETF": {
+      "rows": 244,
+      "sessions": 244,
+      "observed_up_rate": 0.6475409836065574,
+      "flat_rows": 1,
+      "models": {
+        "historical_rate": {
+          "brier": 0.2252327945858789,
+          "log_loss": 0.6424583296073594,
+          "roc_auc": 0.5574035914041802,
+          "accuracy_at_0_5": 0.6475409836065574,
+          "mean_probability": 0.6488758138127825,
+          "reliability": [
+            {
+              "bin": 5,
+              "rows": 84,
+              "mean_probability": 0.5815715995213403,
+              "observed_up_rate": 0.5714285714285714
+            },
+            {
+              "bin": 6,
+              "rows": 160,
+              "mean_probability": 0.6842105263157895,
+              "observed_up_rate": 0.6875
+            }
+          ]
+        },
+        "logistic": {
+          "brier": 0.2505660017395106,
+          "log_loss": 0.6942947716194344,
+          "roc_auc": 0.3818810715337062,
+          "accuracy_at_0_5": 0.4959016393442623,
+          "mean_probability": 0.5361225494365411,
+          "reliability": [
+            {
+              "bin": 4,
+              "rows": 69,
+              "mean_probability": 0.4825282122939416,
+              "observed_up_rate": 0.7681159420289855
+            },
+            {
+              "bin": 5,
+              "rows": 175,
+              "mean_probability": 0.5572540309384805,
+              "observed_up_rate": 0.6
+            }
+          ]
+        },
+        "hgb": {
+          "brier": 0.2508145519704723,
+          "log_loss": 0.6948369601743933,
+          "roc_auc": 0.4107300559317045,
+          "accuracy_at_0_5": 0.5122950819672131,
+          "mean_probability": 0.5333168135806104,
+          "reliability": [
+            {
+              "bin": 3,
+              "rows": 1,
+              "mean_probability": 0.3999058633694152,
+              "observed_up_rate": 1.0
+            },
+            {
+              "bin": 4,
+              "rows": 70,
+              "mean_probability": 0.48322582133850867,
+              "observed_up_rate": 0.7285714285714285
+            },
+            {
+              "bin": 5,
+              "rows": 160,
+              "mean_probability": 0.5502260858766271,
+              "observed_up_rate": 0.63125
+            },
+            {
+              "bin": 6,
+              "rows": 13,
+              "mean_probability": 0.6051858012572013,
+              "observed_up_rate": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "equity": {
+      "rows": 110889,
+      "sessions": 225,
+      "observed_up_rate": 0.4725175626076527,
+      "flat_rows": 139,
+      "models": {
+        "historical_rate": {
+          "brier": 0.24925816262345826,
+          "log_loss": 0.6916628119695873,
+          "roc_auc": 0.5,
+          "accuracy_at_0_5": 0.5274824373923473,
+          "mean_probability": 0.4761845761721863,
+          "reliability": [
+            {
+              "bin": 4,
+              "rows": 110889,
+              "mean_probability": 0.4761845761721863,
+              "observed_up_rate": 0.4725175626076527
+            }
+          ]
+        },
+        "logistic": {
+          "brier": 0.2508619948444211,
+          "log_loss": 0.6949380579806828,
+          "roc_auc": 0.4927555300735963,
+          "accuracy_at_0_5": 0.5201056912768625,
+          "mean_probability": 0.47264382029633506,
+          "reliability": [
+            {
+              "bin": 1,
+              "rows": 2,
+              "mean_probability": 0.1815781580420942,
+              "observed_up_rate": 0.5
+            },
+            {
+              "bin": 2,
+              "rows": 71,
+              "mean_probability": 0.26207677640047056,
+              "observed_up_rate": 0.43661971830985913
+            },
+            {
+              "bin": 3,
+              "rows": 2154,
+              "mean_probability": 0.38034368961548715,
+              "observed_up_rate": 0.5798514391829155
+            },
+            {
+              "bin": 4,
+              "rows": 90310,
+              "mean_probability": 0.4657011164246817,
+              "observed_up_rate": 0.468929243716089
+            },
+            {
+              "bin": 5,
+              "rows": 18193,
+              "mean_probability": 0.5174328798209069,
+              "observed_up_rate": 0.4782608695652174
+            },
+            {
+              "bin": 6,
+              "rows": 145,
+              "mean_probability": 0.6271997236085145,
+              "observed_up_rate": 0.4068965517241379
+            },
+            {
+              "bin": 7,
+              "rows": 10,
+              "mean_probability": 0.7397095231054196,
+              "observed_up_rate": 0.4
+            },
+            {
+              "bin": 8,
+              "rows": 4,
+              "mean_probability": 0.8261029797403807,
+              "observed_up_rate": 0.75
+            }
+          ]
+        },
+        "hgb": {
+          "brier": 0.24921088721720802,
+          "log_loss": 0.6915692825324664,
+          "roc_auc": 0.5059303384974151,
+          "accuracy_at_0_5": 0.530223917611305,
+          "mean_probability": 0.4755142299381129,
+          "reliability": [
+            {
+              "bin": 3,
+              "rows": 4,
+              "mean_probability": 0.3951221947644226,
+              "observed_up_rate": 0.5
+            },
+            {
+              "bin": 4,
+              "rows": 104677,
+              "mean_probability": 0.47319258778575085,
+              "observed_up_rate": 0.4694345462709096
+            },
+            {
+              "bin": 5,
+              "rows": 6207,
+              "mean_probability": 0.5146976445139104,
+              "observed_up_rate": 0.5244079265345578
+            },
+            {
+              "bin": 6,
+              "rows": 1,
+              "mean_probability": 0.6081636814573206,
+              "observed_up_rate": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "etf": {
+      "rows": 654,
+      "sessions": 226,
+      "observed_up_rate": 0.4602446483180428,
+      "flat_rows": 3,
+      "models": {
+        "historical_rate": {
+          "brier": 0.2765946536547382,
+          "log_loss": 0.7479272515369423,
+          "roc_auc": 0.5,
+          "accuracy_at_0_5": 0.4602446483180428,
+          "mean_probability": 0.6280991735537189,
+          "reliability": [
+            {
+              "bin": 6,
+              "rows": 654,
+              "mean_probability": 0.6280991735537189,
+              "observed_up_rate": 0.4602446483180428
+            }
+          ]
+        },
+        "logistic": {
+          "brier": 0.25015476105473605,
+          "log_loss": 0.6935976946650517,
+          "roc_auc": 0.5123525923973912,
+          "accuracy_at_0_5": 0.5382262996941896,
+          "mean_probability": 0.47293588268060915,
+          "reliability": [
+            {
+              "bin": 3,
+              "rows": 43,
+              "mean_probability": 0.36124014150691286,
+              "observed_up_rate": 0.6046511627906976
+            },
+            {
+              "bin": 4,
+              "rows": 458,
+              "mean_probability": 0.46663949873444954,
+              "observed_up_rate": 0.4344978165938865
+            },
+            {
+              "bin": 5,
+              "rows": 150,
+              "mean_probability": 0.5211857032025378,
+              "observed_up_rate": 0.4866666666666667
+            },
+            {
+              "bin": 6,
+              "rows": 3,
+              "mean_probability": 0.6226650958541815,
+              "observed_up_rate": 1.0
+            }
+          ]
+        },
+        "hgb": {
+          "brier": 0.24878443760255248,
+          "log_loss": 0.6907198369970394,
+          "roc_auc": 0.49658833162357763,
+          "accuracy_at_0_5": 0.5397553516819572,
+          "mean_probability": 0.4776501822797644,
+          "reliability": [
+            {
+              "bin": 4,
+              "rows": 616,
+              "mean_probability": 0.47517468261509194,
+              "observed_up_rate": 0.4577922077922078
+            },
+            {
+              "bin": 5,
+              "rows": 38,
+              "mean_probability": 0.5177793347386662,
+              "observed_up_rate": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "GOLDIETF": {
+      "rows": 226,
+      "sessions": 226,
+      "observed_up_rate": 0.4690265486725664,
+      "flat_rows": 1,
+      "models": {
+        "historical_rate": {
+          "brier": 0.274344745299447,
+          "log_loss": 0.7433249135490002,
+          "roc_auc": 0.5,
+          "accuracy_at_0_5": 0.4690265486725664,
+          "mean_probability": 0.6280991735537189,
+          "reliability": [
+            {
+              "bin": 6,
+              "rows": 226,
+              "mean_probability": 0.6280991735537189,
+              "observed_up_rate": 0.4690265486725664
+            }
+          ]
+        },
+        "logistic": {
+          "brier": 0.24865655884785184,
+          "log_loss": 0.690461008951517,
+          "roc_auc": 0.5070754716981132,
+          "accuracy_at_0_5": 0.5442477876106194,
+          "mean_probability": 0.47498213500333136,
+          "reliability": [
+            {
+              "bin": 3,
+              "rows": 2,
+              "mean_probability": 0.3969798688957064,
+              "observed_up_rate": 1.0
+            },
+            {
+              "bin": 4,
+              "rows": 187,
+              "mean_probability": 0.4649990279785174,
+              "observed_up_rate": 0.44919786096256686
+            },
+            {
+              "bin": 5,
+              "rows": 35,
+              "mean_probability": 0.5246640450197761,
+              "observed_up_rate": 0.5142857142857142
+            },
+            {
+              "bin": 6,
+              "rows": 2,
+              "mean_probability": 0.6169714826432713,
+              "observed_up_rate": 1.0
+            }
+          ]
+        },
+        "hgb": {
+          "brier": 0.24810865860644066,
+          "log_loss": 0.6893628971613982,
+          "roc_auc": 0.5128930817610062,
+          "accuracy_at_0_5": 0.5575221238938053,
+          "mean_probability": 0.4775890758941802,
+          "reliability": [
+            {
+              "bin": 4,
+              "rows": 216,
+              "mean_probability": 0.47538900509387244,
+              "observed_up_rate": 0.4537037037037037
+            },
+            {
+              "bin": 5,
+              "rows": 10,
+              "mean_probability": 0.5251106051808281,
+              "observed_up_rate": 0.8
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evaluation_equity_gain_vs_rate": {
+    "brier_gain": 4.727540625018516e-05,
+    "ci_95": [
+      -0.0005456136411101243,
+      0.0005810222045432185
+    ]
+  },
+  "folds": {
+    "2024": {
+      "train_equity": {
+        "rows": 132286,
+        "first_reference_date": "2022-03-08",
+        "last_reference_date": "2023-06-22",
+        "last_outcome_date": "2023-06-30"
+      },
+      "calibration_equity": {
+        "rows": 50140,
+        "first_reference_date": "2023-07-03",
+        "last_reference_date": "2023-12-21",
+        "last_outcome_date": "2023-12-29"
+      },
+      "historical_rates": {
+        "equity": 0.5815715995213403
+      },
+      "test": {
+        "rows": 101029,
+        "first_reference_date": "2024-01-01",
+        "last_reference_date": "2024-12-23",
+        "last_outcome_date": "2024-12-31"
+      },
+      "metrics": {
+        "equity": {
+          "rows": 100861,
+          "sessions": 241,
+          "observed_up_rate": 0.5227788738957575,
+          "flat_rows": 71,
+          "models": {
+            "historical_rate": {
+              "brier": 0.2529377074905262,
+              "log_loss": 0.6991358876521878,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.5227788738957575,
+              "mean_probability": 0.5815715995213404,
+              "reliability": [
+                {
+                  "bin": 5,
+                  "rows": 100861,
+                  "mean_probability": 0.5815715995213404,
+                  "observed_up_rate": 0.5227788738957575
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.252717156880168,
+              "log_loss": 0.6986843029711086,
+              "roc_auc": 0.5168457251107279,
+              "accuracy_at_0_5": 0.5227689592607648,
+              "mean_probability": 0.5811459418336457,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 3,
+                  "mean_probability": 0.43036725923596025,
+                  "observed_up_rate": 0.6666666666666666
+                },
+                {
+                  "bin": 5,
+                  "rows": 100514,
+                  "mean_probability": 0.581061879042701,
+                  "observed_up_rate": 0.5221859641442983
+                },
+                {
+                  "bin": 6,
+                  "rows": 344,
+                  "mean_probability": 0.6070233354871298,
+                  "observed_up_rate": 0.6947674418604651
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.25235804769491893,
+              "log_loss": 0.6979489536617949,
+              "roc_auc": 0.5174766460093255,
+              "accuracy_at_0_5": 0.5227293007207939,
+              "mean_probability": 0.5805951685890176,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 69,
+                  "mean_probability": 0.49087157164815265,
+                  "observed_up_rate": 0.5362318840579711
+                },
+                {
+                  "bin": 5,
+                  "rows": 92820,
+                  "mean_probability": 0.5776461637685448,
+                  "observed_up_rate": 0.5154169360051712
+                },
+                {
+                  "bin": 6,
+                  "rows": 7969,
+                  "mean_probability": 0.6156749311960005,
+                  "observed_up_rate": 0.6083573848663572
+                },
+                {
+                  "bin": 7,
+                  "rows": 3,
+                  "mean_probability": 0.7029043053084477,
+                  "observed_up_rate": 0.6666666666666666
+                }
+              ]
+            }
+          }
+        },
+        "etf": {
+          "rows": 168,
+          "sessions": 84,
+          "observed_up_rate": 0.6309523809523809,
+          "flat_rows": 0,
+          "models": {
+            "historical_rate": {
+              "brier": 0.23528993549764268,
+              "log_loss": 0.6635221073675647,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.6309523809523809,
+              "mean_probability": 0.5815715995213404,
+              "reliability": [
+                {
+                  "bin": 5,
+                  "rows": 168,
+                  "mean_probability": 0.5815715995213404,
+                  "observed_up_rate": 0.6309523809523809
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.2351089818746404,
+              "log_loss": 0.6631486468369753,
+              "roc_auc": 0.4496348143639683,
+              "accuracy_at_0_5": 0.6309523809523809,
+              "mean_probability": 0.5879261002763266,
+              "reliability": [
+                {
+                  "bin": 5,
+                  "rows": 168,
+                  "mean_probability": 0.5879261002763266,
+                  "observed_up_rate": 0.6309523809523809
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.23587748026524102,
+              "log_loss": 0.6647340590245333,
+              "roc_auc": 0.45830797321972006,
+              "accuracy_at_0_5": 0.6309523809523809,
+              "mean_probability": 0.585972050056303,
+              "reliability": [
+                {
+                  "bin": 5,
+                  "rows": 152,
+                  "mean_probability": 0.5840266845461625,
+                  "observed_up_rate": 0.6447368421052632
+                },
+                {
+                  "bin": 6,
+                  "rows": 16,
+                  "mean_probability": 0.6044530224026394,
+                  "observed_up_rate": 0.5
+                }
+              ]
+            }
+          }
+        },
+        "GOLDIETF": {
+          "rows": 84,
+          "sessions": 84,
+          "observed_up_rate": 0.5714285714285714,
+          "flat_rows": 0,
+          "models": {
+            "historical_rate": {
+              "brier": 0.24500084020256413,
+              "log_loss": 0.6831190302349639,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.5714285714285714,
+              "mean_probability": 0.5815715995213403,
+              "reliability": [
+                {
+                  "bin": 5,
+                  "rows": 84,
+                  "mean_probability": 0.5815715995213403,
+                  "observed_up_rate": 0.5714285714285714
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.2454900231151319,
+              "log_loss": 0.6841302648229615,
+              "roc_auc": 0.43923611111111116,
+              "accuracy_at_0_5": 0.5714285714285714,
+              "mean_probability": 0.588288105250641,
+              "reliability": [
+                {
+                  "bin": 5,
+                  "rows": 84,
+                  "mean_probability": 0.588288105250641,
+                  "observed_up_rate": 0.5714285714285714
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.24567900210332194,
+              "log_loss": 0.6845409780191406,
+              "roc_auc": 0.5040509259259259,
+              "accuracy_at_0_5": 0.5714285714285714,
+              "mean_probability": 0.5873671368100697,
+              "reliability": [
+                {
+                  "bin": 5,
+                  "rows": 72,
+                  "mean_probability": 0.584388603965881,
+                  "observed_up_rate": 0.5972222222222222
+                },
+                {
+                  "bin": 6,
+                  "rows": 12,
+                  "mean_probability": 0.605238333875202,
+                  "observed_up_rate": 0.4166666666666667
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "2025": {
+      "train_equity": {
+        "rows": 231290,
+        "first_reference_date": "2022-03-08",
+        "last_reference_date": "2024-06-21",
+        "last_outcome_date": "2024-06-28"
+      },
+      "calibration_equity": {
+        "rows": 54044,
+        "first_reference_date": "2024-07-01",
+        "last_reference_date": "2024-12-23",
+        "last_outcome_date": "2024-12-31"
+      },
+      "historical_rates": {
+        "equity": 0.4908778032714085,
+        "etf": 0.6842105263157895
+      },
+      "test": {
+        "rows": 84631,
+        "first_reference_date": "2025-01-01",
+        "last_reference_date": "2025-12-23",
+        "last_outcome_date": "2025-12-31"
+      },
+      "metrics": {
+        "equity": {
+          "rows": 84311,
+          "sessions": 244,
+          "observed_up_rate": 0.4697014624426231,
+          "flat_rows": 77,
+          "models": {
+            "historical_rate": {
+              "brier": 0.24953043603278105,
+              "log_loss": 0.6922079576413014,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.5302985375573769,
+              "mean_probability": 0.49087780327140856,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 84311,
+                  "mean_probability": 0.49087780327140856,
+                  "observed_up_rate": 0.4697014624426231
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.24982697249542493,
+              "log_loss": 0.6928275809306381,
+              "roc_auc": 0.5200767010129802,
+              "accuracy_at_0_5": 0.5159113282964263,
+              "mean_probability": 0.49702406810592886,
+              "reliability": [
+                {
+                  "bin": 2,
+                  "rows": 5,
+                  "mean_probability": 0.2826904077073304,
+                  "observed_up_rate": 0.4
+                },
+                {
+                  "bin": 3,
+                  "rows": 446,
+                  "mean_probability": 0.3807131009316935,
+                  "observed_up_rate": 0.4080717488789238
+                },
+                {
+                  "bin": 4,
+                  "rows": 45937,
+                  "mean_probability": 0.4759446552203364,
+                  "observed_up_rate": 0.4584975074558635
+                },
+                {
+                  "bin": 5,
+                  "rows": 37428,
+                  "mean_probability": 0.5224273702421709,
+                  "observed_up_rate": 0.48436999038153256
+                },
+                {
+                  "bin": 6,
+                  "rows": 443,
+                  "mean_probability": 0.6263482335493831,
+                  "observed_up_rate": 0.45372460496614
+                },
+                {
+                  "bin": 7,
+                  "rows": 43,
+                  "mean_probability": 0.737819473942153,
+                  "observed_up_rate": 0.4418604651162791
+                },
+                {
+                  "bin": 8,
+                  "rows": 9,
+                  "mean_probability": 0.8116628780489391,
+                  "observed_up_rate": 0.6666666666666666
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.2499910459807019,
+              "log_loss": 0.6932759544856146,
+              "roc_auc": 0.5240235679351543,
+              "accuracy_at_0_5": 0.5271791343952746,
+              "mean_probability": 0.4947444489723181,
+              "reliability": [
+                {
+                  "bin": 2,
+                  "rows": 31,
+                  "mean_probability": 0.28411764903024134,
+                  "observed_up_rate": 0.22580645161290322
+                },
+                {
+                  "bin": 3,
+                  "rows": 1911,
+                  "mean_probability": 0.37652636744166623,
+                  "observed_up_rate": 0.43432757718472004
+                },
+                {
+                  "bin": 4,
+                  "rows": 51376,
+                  "mean_probability": 0.4694512381360772,
+                  "observed_up_rate": 0.4554461227032077
+                },
+                {
+                  "bin": 5,
+                  "rows": 26930,
+                  "mean_probability": 0.5276842632165953,
+                  "observed_up_rate": 0.48678054214630523
+                },
+                {
+                  "bin": 6,
+                  "rows": 3439,
+                  "mean_probability": 0.6376416035297261,
+                  "observed_up_rate": 0.5492875835998837
+                },
+                {
+                  "bin": 7,
+                  "rows": 558,
+                  "mean_probability": 0.7307498880601349,
+                  "observed_up_rate": 0.5878136200716846
+                },
+                {
+                  "bin": 8,
+                  "rows": 66,
+                  "mean_probability": 0.8239056216038962,
+                  "observed_up_rate": 0.5909090909090909
+                }
+              ]
+            }
+          }
+        },
+        "etf": {
+          "rows": 320,
+          "sessions": 160,
+          "observed_up_rate": 0.625,
+          "flat_rows": 1,
+          "models": {
+            "historical_rate": {
+              "brier": 0.23788088642659283,
+              "log_loss": 0.6694358297924594,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.625,
+              "mean_probability": 0.6842105263157895,
+              "reliability": [
+                {
+                  "bin": 6,
+                  "rows": 320,
+                  "mean_probability": 0.6842105263157895,
+                  "observed_up_rate": 0.625
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.2503492749522971,
+              "log_loss": 0.6938593648657522,
+              "roc_auc": 0.45191666666666663,
+              "accuracy_at_0_5": 0.509375,
+              "mean_probability": 0.5114160977116751,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 107,
+                  "mean_probability": 0.48146589360091907,
+                  "observed_up_rate": 0.6728971962616822
+                },
+                {
+                  "bin": 5,
+                  "rows": 213,
+                  "mean_probability": 0.5264615054105055,
+                  "observed_up_rate": 0.6009389671361502
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.2564840632694184,
+              "log_loss": 0.706265363573309,
+              "roc_auc": 0.45329166666666676,
+              "accuracy_at_0_5": 0.45625,
+              "mean_probability": 0.49509514323190906,
+              "reliability": [
+                {
+                  "bin": 3,
+                  "rows": 7,
+                  "mean_probability": 0.385672773782332,
+                  "observed_up_rate": 0.7142857142857143
+                },
+                {
+                  "bin": 4,
+                  "rows": 159,
+                  "mean_probability": 0.4709935950430756,
+                  "observed_up_rate": 0.660377358490566
+                },
+                {
+                  "bin": 5,
+                  "rows": 153,
+                  "mean_probability": 0.5244326757911398,
+                  "observed_up_rate": 0.5882352941176471
+                },
+                {
+                  "bin": 6,
+                  "rows": 1,
+                  "mean_probability": 0.6045554098411936,
+                  "observed_up_rate": 0.0
+                }
+              ]
+            }
+          }
+        },
+        "GOLDIETF": {
+          "rows": 160,
+          "sessions": 160,
+          "observed_up_rate": 0.6875,
+          "flat_rows": 1,
+          "models": {
+            "historical_rate": {
+              "brier": 0.21485457063711913,
+              "log_loss": 0.6211114617778668,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.6875,
+              "mean_probability": 0.6842105263157895,
+              "reliability": [
+                {
+                  "bin": 6,
+                  "rows": 160,
+                  "mean_probability": 0.6842105263157895,
+                  "observed_up_rate": 0.6875
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.25323089051730935,
+              "log_loss": 0.6996311376875828,
+              "roc_auc": 0.36909090909090914,
+              "accuracy_at_0_5": 0.45625,
+              "mean_probability": 0.5087356326341389,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 69,
+                  "mean_probability": 0.4825282122939416,
+                  "observed_up_rate": 0.7681159420289855
+                },
+                {
+                  "bin": 5,
+                  "rows": 91,
+                  "mean_probability": 0.5286071931118709,
+                  "observed_up_rate": 0.6263736263736264
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.25351071565072625,
+              "log_loss": 0.700242350805901,
+              "roc_auc": 0.42618181818181816,
+              "accuracy_at_0_5": 0.48125,
+              "mean_probability": 0.5049403938851444,
+              "reliability": [
+                {
+                  "bin": 3,
+                  "rows": 1,
+                  "mean_probability": 0.3999058633694152,
+                  "observed_up_rate": 1.0
+                },
+                {
+                  "bin": 4,
+                  "rows": 70,
+                  "mean_probability": 0.48322582133850867,
+                  "observed_up_rate": 0.7285714285714285
+                },
+                {
+                  "bin": 5,
+                  "rows": 88,
+                  "mean_probability": 0.522274934712692,
+                  "observed_up_rate": 0.6590909090909091
+                },
+                {
+                  "bin": 6,
+                  "rows": 1,
+                  "mean_probability": 0.6045554098411936,
+                  "observed_up_rate": 0.0
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "2026": {
+      "train_equity": {
+        "rows": 315283,
+        "first_reference_date": "2022-03-08",
+        "last_reference_date": "2025-06-23",
+        "last_outcome_date": "2025-06-30"
+      },
+      "calibration_equity": {
+        "rows": 56497,
+        "first_reference_date": "2025-07-01",
+        "last_reference_date": "2025-12-23",
+        "last_outcome_date": "2025-12-31"
+      },
+      "historical_rates": {
+        "equity": 0.4761845761721861,
+        "etf": 0.628099173553719
+      },
+      "test": {
+        "rows": 111543,
+        "first_reference_date": "2026-01-01",
+        "last_reference_date": "2026-12-03",
+        "last_outcome_date": "2026-12-10"
+      },
+      "metrics": {
+        "equity": {
+          "rows": 110889,
+          "sessions": 225,
+          "observed_up_rate": 0.4725175626076527,
+          "flat_rows": 139,
+          "models": {
+            "historical_rate": {
+              "brier": 0.24925816262345826,
+              "log_loss": 0.6916628119695873,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.5274824373923473,
+              "mean_probability": 0.4761845761721863,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 110889,
+                  "mean_probability": 0.4761845761721863,
+                  "observed_up_rate": 0.4725175626076527
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.2508619948444211,
+              "log_loss": 0.6949380579806828,
+              "roc_auc": 0.4927555300735963,
+              "accuracy_at_0_5": 0.5201056912768625,
+              "mean_probability": 0.47264382029633506,
+              "reliability": [
+                {
+                  "bin": 1,
+                  "rows": 2,
+                  "mean_probability": 0.1815781580420942,
+                  "observed_up_rate": 0.5
+                },
+                {
+                  "bin": 2,
+                  "rows": 71,
+                  "mean_probability": 0.26207677640047056,
+                  "observed_up_rate": 0.43661971830985913
+                },
+                {
+                  "bin": 3,
+                  "rows": 2154,
+                  "mean_probability": 0.38034368961548715,
+                  "observed_up_rate": 0.5798514391829155
+                },
+                {
+                  "bin": 4,
+                  "rows": 90310,
+                  "mean_probability": 0.4657011164246817,
+                  "observed_up_rate": 0.468929243716089
+                },
+                {
+                  "bin": 5,
+                  "rows": 18193,
+                  "mean_probability": 0.5174328798209069,
+                  "observed_up_rate": 0.4782608695652174
+                },
+                {
+                  "bin": 6,
+                  "rows": 145,
+                  "mean_probability": 0.6271997236085145,
+                  "observed_up_rate": 0.4068965517241379
+                },
+                {
+                  "bin": 7,
+                  "rows": 10,
+                  "mean_probability": 0.7397095231054196,
+                  "observed_up_rate": 0.4
+                },
+                {
+                  "bin": 8,
+                  "rows": 4,
+                  "mean_probability": 0.8261029797403807,
+                  "observed_up_rate": 0.75
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.24921088721720802,
+              "log_loss": 0.6915692825324664,
+              "roc_auc": 0.5059303384974151,
+              "accuracy_at_0_5": 0.530223917611305,
+              "mean_probability": 0.4755142299381129,
+              "reliability": [
+                {
+                  "bin": 3,
+                  "rows": 4,
+                  "mean_probability": 0.3951221947644226,
+                  "observed_up_rate": 0.5
+                },
+                {
+                  "bin": 4,
+                  "rows": 104677,
+                  "mean_probability": 0.47319258778575085,
+                  "observed_up_rate": 0.4694345462709096
+                },
+                {
+                  "bin": 5,
+                  "rows": 6207,
+                  "mean_probability": 0.5146976445139104,
+                  "observed_up_rate": 0.5244079265345578
+                },
+                {
+                  "bin": 6,
+                  "rows": 1,
+                  "mean_probability": 0.6081636814573206,
+                  "observed_up_rate": 1.0
+                }
+              ]
+            }
+          }
+        },
+        "etf": {
+          "rows": 654,
+          "sessions": 226,
+          "observed_up_rate": 0.4602446483180428,
+          "flat_rows": 3,
+          "models": {
+            "historical_rate": {
+              "brier": 0.2765946536547382,
+              "log_loss": 0.7479272515369423,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.4602446483180428,
+              "mean_probability": 0.6280991735537189,
+              "reliability": [
+                {
+                  "bin": 6,
+                  "rows": 654,
+                  "mean_probability": 0.6280991735537189,
+                  "observed_up_rate": 0.4602446483180428
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.25015476105473605,
+              "log_loss": 0.6935976946650517,
+              "roc_auc": 0.5123525923973912,
+              "accuracy_at_0_5": 0.5382262996941896,
+              "mean_probability": 0.47293588268060915,
+              "reliability": [
+                {
+                  "bin": 3,
+                  "rows": 43,
+                  "mean_probability": 0.36124014150691286,
+                  "observed_up_rate": 0.6046511627906976
+                },
+                {
+                  "bin": 4,
+                  "rows": 458,
+                  "mean_probability": 0.46663949873444954,
+                  "observed_up_rate": 0.4344978165938865
+                },
+                {
+                  "bin": 5,
+                  "rows": 150,
+                  "mean_probability": 0.5211857032025378,
+                  "observed_up_rate": 0.4866666666666667
+                },
+                {
+                  "bin": 6,
+                  "rows": 3,
+                  "mean_probability": 0.6226650958541815,
+                  "observed_up_rate": 1.0
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.24878443760255248,
+              "log_loss": 0.6907198369970394,
+              "roc_auc": 0.49658833162357763,
+              "accuracy_at_0_5": 0.5397553516819572,
+              "mean_probability": 0.4776501822797644,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 616,
+                  "mean_probability": 0.47517468261509194,
+                  "observed_up_rate": 0.4577922077922078
+                },
+                {
+                  "bin": 5,
+                  "rows": 38,
+                  "mean_probability": 0.5177793347386662,
+                  "observed_up_rate": 0.5
+                }
+              ]
+            }
+          }
+        },
+        "GOLDIETF": {
+          "rows": 226,
+          "sessions": 226,
+          "observed_up_rate": 0.4690265486725664,
+          "flat_rows": 1,
+          "models": {
+            "historical_rate": {
+              "brier": 0.274344745299447,
+              "log_loss": 0.7433249135490002,
+              "roc_auc": 0.5,
+              "accuracy_at_0_5": 0.4690265486725664,
+              "mean_probability": 0.6280991735537189,
+              "reliability": [
+                {
+                  "bin": 6,
+                  "rows": 226,
+                  "mean_probability": 0.6280991735537189,
+                  "observed_up_rate": 0.4690265486725664
+                }
+              ]
+            },
+            "logistic": {
+              "brier": 0.24865655884785184,
+              "log_loss": 0.690461008951517,
+              "roc_auc": 0.5070754716981132,
+              "accuracy_at_0_5": 0.5442477876106194,
+              "mean_probability": 0.47498213500333136,
+              "reliability": [
+                {
+                  "bin": 3,
+                  "rows": 2,
+                  "mean_probability": 0.3969798688957064,
+                  "observed_up_rate": 1.0
+                },
+                {
+                  "bin": 4,
+                  "rows": 187,
+                  "mean_probability": 0.4649990279785174,
+                  "observed_up_rate": 0.44919786096256686
+                },
+                {
+                  "bin": 5,
+                  "rows": 35,
+                  "mean_probability": 0.5246640450197761,
+                  "observed_up_rate": 0.5142857142857142
+                },
+                {
+                  "bin": 6,
+                  "rows": 2,
+                  "mean_probability": 0.6169714826432713,
+                  "observed_up_rate": 1.0
+                }
+              ]
+            },
+            "hgb": {
+              "brier": 0.24810865860644066,
+              "log_loss": 0.6893628971613982,
+              "roc_auc": 0.5128930817610062,
+              "accuracy_at_0_5": 0.5575221238938053,
+              "mean_probability": 0.4775890758941802,
+              "reliability": [
+                {
+                  "bin": 4,
+                  "rows": 216,
+                  "mean_probability": 0.47538900509387244,
+                  "observed_up_rate": 0.4537037037037037
+                },
+                {
+                  "bin": 5,
+                  "rows": 10,
+                  "mean_probability": 0.5251106051808281,
+                  "observed_up_rate": 0.8
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

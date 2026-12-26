@@ -1,0 +1,17 @@
+{
+  "horizon_sessions": 5,
+  "data_through": "2026-12-10",
+  "evaluation_years": [2024, 2025, 2026],
+  "calibration_months": 6,
+  "bootstrap_block_sessions": 10,
+  "bootstrap_repetitions": 2000,
+  "seed": 42,
+  "hgb": {
+    "max_iter": 120,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 200,
+    "l2_regularization": 10.0,
+    "early_stopping": false
+  }
+}

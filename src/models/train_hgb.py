@@ -6,6 +6,10 @@ and trains on purged splits using T+1 Open -> T+5 Close targets.
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
@@ -128,3 +132,98 @@ def run_purged_walk_forward_predictions(
         oos_frames.append(fold_df)
 
     return pd.concat(oos_frames, ignore_index=True) if oos_frames else pd.DataFrame()
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def freeze_purged_model_pair(
+    cutoff_date: str | None = None,
+    out_dir: Path | None = None,
+    prefix: str = "model",
+    is_approved_v1: bool = False,
+    db_path: Path = DEFAULT_DB_PATH,
+) -> dict:
+    """Train and freeze Full (30-feature) and Tech-Only (19-feature) models with strict label purging."""
+    df = load_audited_daily_dataset(db_path)
+    if cutoff_date:
+        train_df = df[df["label_end_date"] <= cutoff_date].copy()
+        effective_cutoff = cutoff_date
+    else:
+        train_df = df
+        effective_cutoff = str(df["date"].max())
+
+    if train_df.empty:
+        raise ValueError(f"No training rows found with label_end_date <= {effective_cutoff}")
+
+    target_dir = out_dir or (PROJECT_ROOT / "baselines" / prefix)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    freeze_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    specs = [
+        (f"{prefix}-Full", DAILY_FEATURE_COLS, target_dir / f"{prefix}_full.joblib"),
+        (f"{prefix}-Tech", TECH_ONLY_COLS, target_dir / f"{prefix}_tech.joblib"),
+    ]
+    models_meta: dict[str, dict] = {}
+    for name, cols, artifact_path in specs:
+        clf = make_hgb_classifier()
+        clf.fit(train_df[cols], train_df["target"])
+        bundle = {
+            "model_version": name,
+            "is_approved_v1": bool(is_approved_v1),
+            "feature_cols": cols,
+            "classes": [int(c) for c in clf.classes_],
+            "hgb_params": DEFAULT_HGB_PARAMS,
+            "train_cutoff_date": effective_cutoff,
+            "train_max_signal_date": str(train_df["date"].max()),
+            "train_max_label_end_date": str(train_df["label_end_date"].max()),
+            "train_rows": int(len(train_df)),
+            "model": clf,
+        }
+        joblib.dump(bundle, artifact_path)
+        models_meta[name] = {
+            "artifact_path": str(artifact_path.relative_to(PROJECT_ROOT)),
+            "sha256": _sha256_file(artifact_path),
+            "n_features": len(cols),
+            "feature_cols": cols,
+        }
+
+    manifest = {
+        "freeze_ts_utc": freeze_ts,
+        "is_approved_v1": bool(is_approved_v1),
+        "train_cutoff_date": effective_cutoff,
+        "train_max_signal_date": str(train_df["date"].max()),
+        "train_max_label_end_date": str(train_df["label_end_date"].max()),
+        "train_rows": int(len(train_df)),
+        "hgb_params": DEFAULT_HGB_PARAMS,
+        "models": models_meta,
+    }
+    manifest_path = target_dir / f"{prefix}_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return manifest
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Train & freeze purged HGB Full/Tech model pair.")
+    parser.add_argument("--cutoff", default=None, help="Purged label_end_date cutoff (YYYY-MM-DD).")
+    parser.add_argument("--out-dir", default=None, help="Output directory (defaults to baselines/<prefix>).")
+    parser.add_argument("--prefix", default="v0_9", help="Artifact prefix (e.g. base_2025, v1).")
+    parser.add_argument("--approved-v1", action="store_true", help="Mark manifest as approved Model V1.")
+    args = parser.parse_args()
+    out_dir = Path(args.out_dir) if args.out_dir else None
+    manifest = freeze_purged_model_pair(
+        cutoff_date=args.cutoff,
+        out_dir=out_dir,
+        prefix=args.prefix,
+        is_approved_v1=args.approved_v1,
+    )
+    print(json.dumps(manifest, indent=2))
+
+
+if __name__ == "__main__":
+    main()

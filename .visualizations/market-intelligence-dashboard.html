@@ -1,0 +1,376 @@
+<div id="market-intelligence-preview">
+  <style>
+    #market-intelligence-preview {
+      --mi-shell: light-dark(#f6f8fa, #101721);
+      --mi-paper: light-dark(#fff, #17212d);
+      --mi-text: light-dark(#152335, #edf2f8);
+      --mi-muted: light-dark(#516174, #afbdd0);
+      --mi-line: light-dark(#dce3eb, #384557);
+      --mi-accent: light-dark(#185b52, #a1ddd0);
+      --mi-accent-fill: light-dark(#e7f4f0, #213b38);
+      --mi-negative: light-dark(#a63242, #ffa6ad);
+      --mi-positive: light-dark(#166251, #98dfc9);
+      --mi-alert: light-dark(#785012, #f1cf82);
+      color: var(--mi-text);
+      background: var(--mi-shell);
+      border: 1px solid var(--mi-line);
+      border-radius: 14px;
+      font: 14px/1.45 "Instrument Sans", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    #market-intelligence-preview * { box-sizing: border-box; }
+    #market-intelligence-preview [hidden] { display: none !important; }
+    #market-intelligence-preview button,
+    #market-intelligence-preview input { font: inherit; }
+    #market-intelligence-preview :focus-visible { outline: 2px solid var(--mi-accent); outline-offset: 2px; }
+    #market-intelligence-preview .mi-frame { display: grid; grid-template-columns: 173px minmax(0, 1fr); }
+    #market-intelligence-preview .mi-side {
+      background: var(--mi-paper); border-radius: 14px 0 0 14px;
+      border-inline-end: 1px solid var(--mi-line); padding: 19px 11px;
+    }
+    #market-intelligence-preview .mi-brand { padding: 0 8px 15px; font-weight: 740; letter-spacing: -.02em; font-size: 17px; }
+    #market-intelligence-preview .mi-nav { display: grid; gap: 4px; }
+    #market-intelligence-preview .mi-nav button {
+      min-width: 0; width: 100%; padding: 8px 9px; text-align: start; border: 1px solid transparent;
+      background: transparent; color: var(--mi-muted); border-radius: 7px;
+    }
+    #market-intelligence-preview .mi-nav button[aria-current="page"] {
+      background: var(--mi-accent-fill); color: var(--mi-accent); font-weight: 700;
+    }
+    #market-intelligence-preview .mi-head {
+      background: var(--mi-paper); border-bottom: 1px solid var(--mi-line);
+      border-radius: 0 14px 0 0; padding: 12px 18px; min-height: 54px;
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    }
+    #market-intelligence-preview .mi-mobile { display: none; }
+    #market-intelligence-preview .mi-body { padding: 20px 18px 24px; min-width: 0; }
+    #market-intelligence-preview .mi-heading,
+    #market-intelligence-preview .mi-card-head,
+    #market-intelligence-preview .mi-source,
+    #market-intelligence-preview .mi-dialog-head,
+    #market-intelligence-preview .mi-result { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    #market-intelligence-preview h1,
+    #market-intelligence-preview h2,
+    #market-intelligence-preview p { margin: 0; }
+    #market-intelligence-preview h1 { font-size: clamp(21px, 3.3vw, 29px); letter-spacing: -.035em; line-height: 1.15; }
+    #market-intelligence-preview h2 { font-size: 16px; letter-spacing: -.015em; }
+    #market-intelligence-preview .mi-kicker { font-size: 12px; color: var(--mi-muted); }
+    #market-intelligence-preview .mi-source { margin: 12px 0 16px; min-height: 26px; }
+    #market-intelligence-preview .mi-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    #market-intelligence-preview .mi-card { background: var(--mi-paper); border: 1px solid var(--mi-line); border-radius: 10px; min-width: 0; }
+    #market-intelligence-preview .mi-card-head { padding: 13px 14px 10px; }
+    #market-intelligence-preview .mi-pad { padding: 13px 14px 15px; }
+    #market-intelligence-preview .mi-button {
+      border: 1px solid var(--mi-line); background: var(--mi-paper); color: var(--mi-text);
+      border-radius: 7px; padding: 6px 10px; font-weight: 610;
+    }
+    #market-intelligence-preview .mi-primary { background: var(--mi-accent); color: var(--mi-paper); border-color: var(--mi-accent); }
+    #market-intelligence-preview .mi-link { color: var(--mi-accent); background: none; border: 0; padding: 3px 0; font-weight: 650; text-align: start; }
+    #market-intelligence-preview .mi-link:hover { text-decoration: underline; }
+    #market-intelligence-preview .mi-search { color: var(--mi-muted); text-align: start; min-width: min(235px, 100%); font-weight: 450; }
+    #market-intelligence-preview .mi-table { width: 100%; border-collapse: collapse; }
+    #market-intelligence-preview .mi-table td,
+    #market-intelligence-preview .mi-table th { padding: 8px 9px; text-align: start; border-top: 1px solid var(--mi-line); vertical-align: middle; }
+    #market-intelligence-preview .mi-table th { color: var(--mi-muted); font-size: 12px; font-weight: 600; }
+    #market-intelligence-preview .mi-table td:first-child,
+    #market-intelligence-preview .mi-table th:first-child { padding-inline-start: 14px; }
+    #market-intelligence-preview .mi-table th:nth-child(n+2),
+    #market-intelligence-preview .mi-table td:nth-child(n+2) { text-align: end; font-variant-numeric: tabular-nums; }
+    #market-intelligence-preview .mi-name { display: block; color: var(--mi-muted); font-size: 11px; }
+    #market-intelligence-preview .mi-ticker { color: var(--mi-text); font-weight: 730; }
+    #market-intelligence-preview .mi-up { color: var(--mi-positive); }
+    #market-intelligence-preview .mi-down { color: var(--mi-negative); }
+    #market-intelligence-preview .mi-stale { color: var(--mi-alert); font-size: 12px; }
+    #market-intelligence-preview .mi-brief-item { padding: 10px 0; border-top: 1px solid var(--mi-line); }
+    #market-intelligence-preview .mi-brief-item strong { display: block; margin-bottom: 3px; }
+    #market-intelligence-preview .mi-detail { margin-top: 14px; }
+    #market-intelligence-preview .mi-quote { font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    #market-intelligence-preview .mi-chart { width: 100%; height: 155px; display: block; color: var(--mi-accent); }
+    #market-intelligence-preview .mi-result { border-top: 1px solid var(--mi-line); padding: 8px 0; }
+    #market-intelligence-preview dialog {
+      color: var(--mi-text); background: var(--mi-paper); border: 1px solid var(--mi-line);
+      border-radius: 12px; padding: 16px; width: min(440px, calc(100% - 26px));
+      max-height: 85%; box-shadow: 0 10px 35px light-dark(#15233530, #0007);
+    }
+    #market-intelligence-preview dialog::backdrop { background: light-dark(#15233545, #09101a9c); }
+    #market-intelligence-preview .mi-input {
+      width: 100%; background: var(--mi-paper); color: var(--mi-text); border: 1px solid var(--mi-line);
+      border-radius: 7px; padding: 8px 10px; margin: 8px 0 12px;
+    }
+    #market-intelligence-preview .mi-live { margin: 9px 0 0; color: var(--mi-accent); }
+    #market-intelligence-preview .mi-live:empty { margin: 0; }
+    @media (max-width: 735px) {
+      #market-intelligence-preview .mi-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      #market-intelligence-preview .mi-frame { grid-template-columns: minmax(0, 1fr); }
+      #market-intelligence-preview .mi-side { border-radius: 14px 14px 0 0; border: 0; border-bottom: 1px solid var(--mi-line); padding: 10px; }
+      #market-intelligence-preview .mi-mobile { display: inline-block; }
+      #market-intelligence-preview .mi-brand { display: inline-block; padding: 0 7px 0 1px; }
+      #market-intelligence-preview .mi-nav { display: none; margin-top: 8px; }
+      #market-intelligence-preview .mi-side.mi-expanded .mi-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #market-intelligence-preview .mi-head { border-radius: 0; padding-inline: 12px; }
+      #market-intelligence-preview .mi-body { padding: 14px 10px 18px; }
+    }
+    @media (pointer: coarse) {
+      #market-intelligence-preview button { min-height: 44px; }
+      #market-intelligence-preview input { font-size: 16px; }
+    }
+  </style>
+  <div class="mi-frame">
+    <aside class="mi-side">
+      <div class="mi-brand">Market Intelligence</div>
+      <button type="button" class="mi-button mi-mobile cursor-interaction" data-action="menu" aria-controls="mi-preview-navigation" aria-expanded="false">Menu</button>
+      <nav class="mi-nav" id="mi-preview-navigation" aria-label="Main menu">
+        <button type="button" class="cursor-interaction" data-page="dashboard" aria-current="page">Dashboard</button>
+        <button type="button" class="cursor-interaction" data-page="discover">Discover</button>
+        <button type="button" class="cursor-interaction" data-page="portfolio">Portfolio</button>
+        <button type="button" class="cursor-interaction" data-page="paper">Paper trades</button>
+        <button type="button" class="cursor-interaction" data-page="performance">Performance</button>
+        <button type="button" class="cursor-interaction" data-page="account">Account &amp; billing</button>
+      </nav>
+    </aside>
+    <div>
+      <header class="mi-head">
+        <button type="button" class="mi-button mi-search cursor-interaction" data-action="search"><span aria-hidden="true">⌕</span> Search company or ticker</button>
+        <span class="mi-kicker">Sample data</span>
+      </header>
+      <main class="mi-body">
+        <div data-view></div>
+        <p class="mi-live" role="status"></p>
+      </main>
+    </div>
+  </div>
+  <dialog aria-labelledby="mi-preview-dialog-title">
+    <div class="mi-dialog-head">
+      <h2 id="mi-preview-dialog-title">Add stock</h2>
+      <button type="button" class="mi-button cursor-interaction" data-action="close">Close</button>
+    </div>
+    <label for="mi-preview-query" class="mi-kicker">Company or NSE ticker</label>
+    <input id="mi-preview-query" type="search" class="mi-input" placeholder="e.g. HDFCBANK or ICICIGOLD" autocomplete="off">
+    <div data-results aria-live="polite"></div>
+  </dialog>
+  <script>
+    (() => {
+      const root = document.getElementById('market-intelligence-preview');
+      const view = root.querySelector('[data-view]');
+      const live = root.querySelector('[role="status"]');
+      const dialog = root.querySelector('dialog');
+      const query = root.querySelector('#mi-preview-query');
+      const results = root.querySelector('[data-results]');
+      const menu = root.querySelector('[data-action="menu"]');
+      const side = root.querySelector('.mi-side');
+      const fixtures = {
+        INFY: { name: 'Infosys', price: 1584.20, change: '+1.2%', type: 'Equity', trend: [1558, 1564, 1555, 1575, 1565, 1584.20] },
+        RELIANCE: { name: 'Reliance Industries', price: 1486.50, change: '−0.7%', type: 'Equity', trend: [1514, 1501, 1490, 1506, 1497, 1486.50] },
+        GOLDIETF: { name: 'ICICI Prudential Gold ETF', price: 112.45, change: '—', type: 'ETF', alias: 'ICICIGOLD', stale: true, trend: [111, 115, 114, 114.5, 112, 112.45] },
+        HDFCBANK: { name: 'HDFC Bank', price: 998.55, change: '+0.5%', type: 'Equity', trend: [997, 993, 989, 998, 994, 998.55] },
+        TCS: { name: 'Tata Consultancy Services', price: 3190.30, change: '−0.3%', type: 'Equity', trend: [3206, 3194, 3210, 3202, 3200, 3190.30] }
+      };
+      const sampleDate = '16 Dec 2026';
+      const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
+      const validCodes = Object.keys(fixtures);
+      const auxiliary = {
+        portfolio: ['Portfolio', 'No holdings recorded', 'Holdings appear here when you record a quantity and cost basis.'],
+        paper: ['Paper trades', 'No paper trades yet', 'Simulated entries and exits appear here once the paper ledger begins.'],
+        performance: ['Performance', 'Awaiting prospective results', 'Paper results appear here after the first trades complete.'],
+        account: ['Account & billing', 'Example subscriber', 'Briefing access is active in this example.']
+      };
+      let saved = new Set(['INFY', 'RELIANCE', 'GOLDIETF']);
+      let page = 'dashboard';
+      let code = 'INFY';
+      let dialogMode = 'add';
+      let dialogTrigger;
+      let message = '';
+      let chartObserver;
+
+      function button(label, action, extra = '', css = 'mi-button') {
+        return '<button type="button" class="' + css + ' cursor-interaction" data-action="' + action + '" ' + extra + '>' + label + '</button>';
+      }
+
+      function card(title, body) {
+        return '<section class="mi-card mi-detail"><div class="mi-card-head"><h2>' + title + '</h2></div><div class="mi-pad">' + body + '</div></section>';
+      }
+
+      function drawChart(canvas, values) {
+        const width = Math.round(canvas.clientWidth);
+        if (!width) return;
+        const height = 155;
+        const resolution = window.devicePixelRatio || 1;
+        canvas.width = width * resolution;
+        canvas.height = height * resolution;
+        const context = canvas.getContext('2d');
+        context.scale(resolution, resolution);
+        const low = Math.min(...values);
+        const span = Math.max(...values) - low || 1;
+        const accent = getComputedStyle(canvas).color;
+        context.strokeStyle = accent;
+        context.globalAlpha = .2;
+        for (const elevation of [16, 55, 94, 133]) {
+          context.beginPath();
+          context.moveTo(0, elevation);
+          context.lineTo(width, elevation);
+          context.stroke();
+        }
+        context.globalAlpha = 1;
+        context.lineWidth = 2.2;
+        context.beginPath();
+        values.forEach((value, index) => {
+          const x = 5 + index * (width - 10) / (values.length - 1);
+          const y = 132 - 113 * ((value - low) / span);
+          if (index === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
+        context.stroke();
+      }
+
+      function render() {
+        chartObserver?.disconnect();
+        root.querySelectorAll('[data-page]').forEach(control => {
+          if (control.dataset.page === page) control.setAttribute('aria-current', 'page');
+          else control.removeAttribute('aria-current');
+        });
+        if (page === 'dashboard') {
+          const rows = [...saved].map(ticker => {
+            const stock = fixtures[ticker];
+            const changeClass = stock.change.startsWith('+') ? 'mi-up' : stock.change.startsWith('−') ? 'mi-down' : '';
+            const close = money.format(stock.price) + (stock.stale ? '<span class="mi-name mi-stale">Stale · 15 Dec</span>' : '');
+            return '<tr><td>' + button(ticker, 'stock', 'data-code="' + ticker + '"', 'mi-link mi-ticker') +
+              '<span class="mi-name">' + stock.name + '</span></td><td>' + close + '</td><td class="' + changeClass + '">' + stock.change + '</td></tr>';
+          }).join('');
+          const list = rows
+            ? '<table class="mi-table"><thead><tr><th scope="col">Stock</th><th scope="col">Last close</th><th scope="col">1D</th></tr></thead><tbody>' + rows + '</tbody></table>'
+            : '<p class="mi-pad">Add a stock to see it here.</p>';
+          view.innerHTML = '<div class="mi-heading"><h1>Dashboard</h1></div>' +
+            '<div class="mi-source"><span class="mi-kicker">Market session · ' + sampleDate + ' · NSE</span>' + button('Data status', 'status', '', 'mi-link') + '</div>' +
+            '<div class="mi-grid"><section class="mi-card"><div class="mi-card-head"><h2>Your watchlist</h2>' +
+            button('Add stock', 'add', '', 'mi-button mi-primary') + '</div>' + list + '</section>' +
+            '<section class="mi-card"><div class="mi-card-head"><h2>Daily briefing</h2><span class="mi-kicker">16 Dec</span></div><div class="mi-pad">' +
+            '<div class="mi-brief-item"><strong>IT stocks lead the watchlist</strong><p class="mi-kicker">Infosys closed 1.2% higher.</p></div>' +
+            '<div class="mi-brief-item"><strong>Gold ETF quote is stale</strong><p class="mi-kicker">Last available close 15 Dec.</p></div>' +
+            button('Read briefing', 'briefing', '', 'mi-link') + '</div></section></div>';
+        } else if (page === 'stock') {
+          const stock = fixtures[code];
+          const date = stock.stale ? '15 Dec 2026 · Stale' : sampleDate;
+          view.innerHTML = button('← Dashboard', 'dashboard', '', 'mi-link') +
+            '<div class="mi-heading"><div><h1>' + code + '</h1><p class="mi-kicker">' + stock.name + ' · NSE · ' + stock.type + '</p></div>' +
+            (saved.has(code) ? button('Remove from watchlist', 'remove', 'data-code="' + code + '"') : button('Add to watchlist', 'save', 'data-code="' + code + '"', 'mi-button mi-primary')) +
+            '</div>' + card('Closing price', '<div class="mi-quote">' + money.format(stock.price) + '</div><p class="mi-kicker">Last close · ' + date + '</p>' +
+            '<canvas class="mi-chart" role="img" aria-label="Illustrative closes from ' + money.format(stock.trend[0]) + ' to ' + money.format(stock.price) + '"></canvas>') +
+            card('Research', '<p class="mi-kicker">Five-session relative rank · Research coverage varies by instrument.</p>');
+          const canvas = view.querySelector('canvas');
+          chartObserver = new ResizeObserver(() => drawChart(canvas, stock.trend));
+          chartObserver.observe(canvas);
+        } else if (page === 'briefing') {
+          view.innerHTML = '<h1>Daily briefing</h1><p class="mi-kicker">Market session · ' + sampleDate + '</p>' +
+            card('Watchlist developments', '<p>Infosys closed 1.2% higher. GOLDIETF is showing the prior session’s close.</p>') +
+            card('Sources', '<p class="mi-kicker">Sample market snapshot · Published 16 Dec at 18:05 IST</p>');
+        } else if (page === 'status') {
+          view.innerHTML = '<h1>Data status</h1>' +
+            card('Latest complete session', '<p>' + sampleDate + ' · NSE</p><p class="mi-kicker">Published 16 Dec at 18:05 IST</p>') +
+            card('Stale price', '<p>GOLDIETF · Last available close 15 Dec 2026</p>');
+        } else if (page === 'discover') {
+          view.innerHTML = '<h1>Discover</h1>' + card('NSE instruments', validCodes.map(ticker =>
+            '<div class="mi-result"><span><strong>' + ticker + '</strong><span class="mi-name">' + fixtures[ticker].name + '</span></span>' +
+            button('Open', 'stock', 'data-code="' + ticker + '" aria-label="Open ' + ticker + '"') + '</div>'
+          ).join(''));
+        } else {
+          const [title, label, detail] = auxiliary[page];
+          view.innerHTML = '<h1>' + title + '</h1>' + card(label, '<p class="mi-kicker">' + detail + '</p>');
+        }
+        live.textContent = message;
+      }
+
+      function renderResults() {
+        const search = query.value.trim().toLowerCase();
+        const matching = validCodes.filter(ticker => {
+          const { name, alias = '' } = fixtures[ticker];
+          return [ticker, name, alias].some(text => text.toLowerCase().includes(search));
+        });
+        results.innerHTML = matching.map(ticker => {
+          const stock = fixtures[ticker];
+          const committed = saved.has(ticker);
+          const action = dialogMode === 'search' ? button('Open', 'stock', 'data-code="' + ticker + '" aria-label="Open ' + ticker + '"')
+            : committed ? '<span class="mi-kicker">Saved</span>' : button('Add', 'save', 'data-code="' + ticker + '" aria-label="Add ' + ticker + '"');
+          return '<div class="mi-result"><span><strong>' + ticker + '</strong><span class="mi-name">' + stock.name + ' · ' + stock.type + '</span></span>' + action + '</div>';
+        }).join('') || '<p class="mi-kicker">No matching symbols.</p>';
+      }
+
+      function restore(state) {
+        const list = state?.privateContent?.watchlist;
+        if (!Array.isArray(list)) return;
+        saved = new Set(list.filter(ticker => validCodes.includes(ticker)));
+        render();
+      }
+
+      function persist() {
+        const state = { privateContent: { watchlist: [...saved] } };
+        window.openai?.setWidgetState?.(state)?.catch(() => {});
+      }
+
+      function navigate(destination, ticker) {
+        page = destination;
+        if (ticker) code = ticker;
+        message = '';
+        side.classList.remove('mi-expanded');
+        menu.setAttribute('aria-expanded', 'false');
+        render();
+        (view.querySelector('button') || root.querySelector('[data-action="search"]')).focus();
+      }
+
+      root.addEventListener('click', event => {
+        const control = event.target.closest('button');
+        if (!control || !root.contains(control)) return;
+        if (control.dataset.page) {
+          navigate(control.dataset.page);
+          return;
+        }
+        const action = control.dataset.action;
+        const ticker = control.dataset.code;
+        if (action === 'menu') {
+          menu.setAttribute('aria-expanded', String(side.classList.toggle('mi-expanded')));
+          return;
+        }
+        if (action === 'add' || action === 'search') {
+          dialogTrigger = control;
+          dialogMode = action;
+          dialog.querySelector('h2').textContent = action === 'add' ? 'Add stock' : 'Search stocks';
+          query.value = '';
+          renderResults();
+          dialog.showModal();
+          query.focus();
+          return;
+        }
+        if (action === 'close') {
+          dialog.close();
+          return;
+        }
+        if (action === 'save' || action === 'remove') {
+          if (action === 'save') saved.add(ticker);
+          else saved.delete(ticker);
+          message = ticker + (action === 'save' ? ' saved to watchlist.' : ' removed from watchlist.');
+          persist();
+          if (dialog.open) {
+            dialogTrigger = undefined;
+            dialog.close();
+          }
+          render();
+          view.querySelector(page === 'dashboard' ? '[data-action="add"]' : '[data-code="' + ticker + '"]')?.focus();
+          return;
+        }
+        if (dialog.open) {
+          dialogTrigger = undefined;
+          dialog.close();
+        }
+        navigate(action, ticker);
+      });
+      dialog.addEventListener('close', () => {
+        if (dialogTrigger?.isConnected) dialogTrigger.focus();
+      });
+      query.addEventListener('input', renderResults);
+      window.addEventListener('openai:set_globals', event => restore(event.detail?.globals?.widgetState));
+      restore(window.openai?.widgetState);
+      render();
+    })();
+  </script>
+</div>

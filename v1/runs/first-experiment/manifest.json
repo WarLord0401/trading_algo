@@ -1,0 +1,100 @@
+{
+  "created_at_utc": "2026-12-12T09:57:50.387823+00:00",
+  "status": "retrospective_research",
+  "approved_for_serving": false,
+  "target": "Up when market_daily.close at T+5 is strictly higher than close at T.",
+  "probability_classes": {
+    "0": "down_or_flat",
+    "1": "up"
+  },
+  "config": {
+    "horizon_sessions": 5,
+    "data_through": "2026-12-10",
+    "evaluation_years": [
+      2024,
+      2025,
+      2026
+    ],
+    "calibration_months": 6,
+    "bootstrap_block_sessions": 10,
+    "bootstrap_repetitions": 2000,
+    "seed": 42,
+    "hgb": {
+      "max_iter": 120,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 200,
+      "l2_regularization": 10.0,
+      "early_stopping": false
+    }
+  },
+  "feature_columns": [
+    "return_1",
+    "return_2",
+    "return_5",
+    "return_10",
+    "return_20",
+    "return_60",
+    "volatility_5",
+    "volatility_20",
+    "volatility_60",
+    "close_to_mean_5",
+    "close_to_mean_20",
+    "close_to_mean_60",
+    "volume_to_mean_5",
+    "volume_to_mean_20",
+    "volume_to_mean_60",
+    "day_range",
+    "candle_body",
+    "overnight_gap"
+  ],
+  "model_sha256": {
+    "models/logistic.joblib": "45793e92f9493bc38d03729951bff250a3166af46c86560ebcd70c214cc9ef4f",
+    "models/hgb.joblib": "0d10ccf07772eed86b0da22e26ce262c7fb9bcdad58d72d21c61e86686a2fc94"
+  },
+  "code_sha256": {
+    "data.py": "6f5bdfc72970a5705a11edecc5e7cfec7bea1aa25fa26632a577ad58d9a73b9a",
+    "evaluation.py": "1dd93feb7670942eef28d47834fdc64f01f2b6d0fbb826f0bd3e6b0d1b830d89",
+    "run.py": "00b998394bd0642d040d2211edac658798b30f461b040b85c19812b63bcf45f5"
+  },
+  "source": {
+    "input_fingerprint_sha256": "900d24df7abf756f1da89bee9e8b818467a975df4c8feedffeb1dc90ce3d4529",
+    "first_session": "2021-12-10",
+    "last_session": "2026-12-10",
+    "sessions": 1235,
+    "source_rows": 559752,
+    "tickers_by_cohort": {
+      "equity": 499,
+      "etf": 4
+    },
+    "last_price_by_cohort": {
+      "equity": "2026-12-09",
+      "etf": "2026-12-10"
+    },
+    "complete_feature_rows": 491624
+  },
+  "evaluation_year": 2026,
+  "fit_and_calibration": {
+    "train_equity": {
+      "rows": 315283,
+      "first_reference_date": "2022-03-08",
+      "last_reference_date": "2025-06-23",
+      "last_outcome_date": "2025-06-30"
+    },
+    "calibration_equity": {
+      "rows": 56497,
+      "first_reference_date": "2025-07-01",
+      "last_reference_date": "2025-12-23",
+      "last_outcome_date": "2025-12-31"
+    }
+  },
+  "python": "3.11.5",
+  "dependencies": {
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.8.0"
+  }
+}

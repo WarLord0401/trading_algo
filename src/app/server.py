@@ -38,7 +38,9 @@ from src.pipeline.map_news_to_stocks import (
 )
 
 APP_DIR = Path(__file__).resolve().parent
-MODEL_PATH = PROJECT_ROOT / "models" / "lgbm_daily_swing.joblib"
+AUDITED_MODEL_PATH = PROJECT_ROOT / "baselines" / "v0_9" / "v0_9_full.joblib"
+LEGACY_MODEL_PATH = PROJECT_ROOT / "models" / "lgbm_daily_swing.joblib"
+MODEL_PATH = AUDITED_MODEL_PATH if AUDITED_MODEL_PATH.exists() else LEGACY_MODEL_PATH
 NIFTY50_CACHE = PROJECT_ROOT / "data" / "raw" / "ind_nifty50list.csv"
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -51,7 +53,7 @@ HORIZON_DAYS = {
 # Load Trend Model once at startup
 _BUNDLE = joblib.load(MODEL_PATH)
 _MODEL = _BUNDLE["model"]
-_FEATURES = _BUNDLE["features"]
+_FEATURES = _BUNDLE.get("feature_cols") or _BUNDLE["features"]
 
 # Cached FinBERT (loaded once on startup or first live refresh)
 _FINBERT_CACHE: dict[str, object] = {}
